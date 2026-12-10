@@ -1,0 +1,13 @@
+{
+  "name": "Bolo",
+  "short_name": "Bolo",
+  "description": "Phone chalao, bas bol ke",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E8F5EE",
+  "theme_color": "#0B6E4F",
+  "icons": [
+    {"src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

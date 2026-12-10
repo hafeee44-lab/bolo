@@ -1,0 +1,12 @@
+[
+  {"t": "2026-12-10T09:42:00", "said": "ye message dekho, fraud to nahi", "did": "Message parha: inaam ka jhoota lalach, scam hai", "ok": true, "mode": "read", "intent": "read_screen"},
+  {"t": "2026-12-10T09:05:00", "said": "Ammi ko call karo", "did": "Ammi ko call laga di", "ok": true, "mode": "fast", "intent": "call"},
+  {"t": "2026-12-10T08:30:00", "said": "kal subah 6 baje alarm lagao", "did": "Subah 6 baje ka alarm laga diya", "ok": true, "mode": "fast", "intent": "alarm"},
+  {"t": "2026-12-10T08:12:00", "said": "Jazzcash kholo", "did": "Maazrat, paison wali app mein hifazat ke liye nahi kholta", "ok": true, "mode": "blocked", "intent": "blocked"},
+  {"t": "2026-12-09T21:20:00", "said": "Ali ko whatsapp karo main late hoon", "did": "Ali ko WhatsApp par paigham bhej diya", "ok": true, "mode": "fast", "intent": "whatsapp"},
+  {"t": "2026-12-09T19:45:00", "said": "naat chalao", "did": "YouTube par naat laga di", "ok": true, "mode": "fast", "intent": "youtube"},
+  {"t": "2026-12-09T17:30:00", "said": "Hamza ki last photo WhatsApp se Abbu ko bhejo", "did": "Photo Abbu ko bhejne ke liye tayyar, ijazat ka intezar", "ok": true, "mode": "agent", "intent": "agent"},
+  {"t": "2026-12-09T15:10:00", "said": "phone ki battery kitni hai", "did": "Battery 82 percent hai", "ok": true, "mode": "fast", "intent": "battery"},
+  {"t": "2026-12-09T12:03:00", "said": "Doctor sahab ka WiFi password settings mein dhoondo", "did": "Settings mein WiFi ka page nahi mil saka", "ok": false, "mode": "agent", "intent": "agent"},
+  {"t": "2026-12-09T09:00:00", "said": "awaz thori barha do", "did": "Awaz barha di", "ok": true, "mode": "fast", "intent": "volume"}
+]

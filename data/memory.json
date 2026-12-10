@@ -1,0 +1,16 @@
+{
+  "people": [
+    {"nick": "Ali", "name": "Ali", "number": "03001234567", "relation": "Dost"},
+    {"nick": "Ammi", "name": "Mom Jaan", "number": "03002345678", "relation": "Walida"},
+    {"nick": "Abbu", "name": "Abbu", "number": "03003456789", "relation": "Walid"},
+    {"nick": "Bhai", "name": "Hamza", "number": "03004567890", "relation": "Bhai"},
+    {"nick": "Doctor Sahab", "name": "Dr. Aslam", "number": "03005678901", "relation": "Doctor"},
+    {"nick": "Beti", "name": "Ayesha", "number": "03006789012", "relation": "Beti"}
+  ],
+  "facts": [
+    "Nani ki dawai subah 9 baje",
+    "Favourite naat: Maula ya Salli wa Sallim",
+    "Ghar ka WiFi: Bolo-Home",
+    "Family helper: Hamza"
+  ]
+}
