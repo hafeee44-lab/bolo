@@ -31,7 +31,7 @@ What made v1 look generic, and what we do instead:
 | Avoid (looks AI-generated) | Do instead |
 |---|---|
 | Green→teal gradients, glowing orbs, glassmorphism | **Flat, solid colour fields**; one strong shape per screen |
-| Emoji as icons (📞⏰🔋) | **One line-icon set** (Material Symbols Rounded, 2px weight), always with a text label |
+| Emoji as icons (phone, clock, battery emoji) | **One line-icon set** (Material Symbols Rounded, 2px weight), always with a text label |
 | Rainbow tiles, each a different colour | **Two colours plus neutrals.** Colour carries meaning (green = go, red = danger) |
 | Rounded-everything, soft shadows everywhere | Mix of **sharp and rounded**, mostly **borders, not shadows** |
 | Tiny grey helper text, dense chips | **Big type, generous whitespace**, fewer elements |
@@ -76,7 +76,7 @@ Generous whitespace. Everything large enough for weak eyesight.
 ```
 Same app and style as before. Create the HOME screen in LISTENING state: the big mic button turns marigold #E9A23B with a white stop-square icon; around it 3 thin concentric rings in #E9A23B at decreasing opacity (static, no glow). Below it a live waveform of 24 rounded vertical bars in #1B2A24. Status text in large Urdu "سن رہا ہوں…" and small "Listening… tap to stop". Hide the suggestions.
 
-Then create a second variant, UNDERSTANDING/WORKING: the mic button is green with a circular progress ring; status Urdu "واٹس ایپ کھول رہا ہوں…" with small "Opening WhatsApp…". Under it a compact vertical step list (3 rows, each with a small icon and Roman Urdu text, the current one bold): "Suna: Ali ko bolo main late hoon" ✓, "Samjha: WhatsApp message" ✓, "Kar raha hoon: chat khol raha hoon" (in progress).
+Then create a second variant, UNDERSTANDING/WORKING: the mic button is green with a circular progress ring; status Urdu "واٹس ایپ کھول رہا ہوں…" with small "Opening WhatsApp…". Under it a compact vertical step list (3 rows, each with a small icon and Roman Urdu text, the current one bold): "Suna: Ali ko bolo main late hoon" (done, check icon), "Samjha: WhatsApp message" (done, check icon), "Kar raha hoon: chat khol raha hoon" (in progress, spinner icon).
 ```
 
 ### Prompt 2: Conversation result
@@ -186,5 +186,7 @@ The server is unchanged; only `static/app.html` and `static/dashboard.html` get 
 - WS `type` drives the step list in Prompt 1 and the dashboard timeline: `heard · intent · think · action · screen · confirm · done · error · scam`. `screen` events carry a base64 JPEG in `image`.
 
 **State machine on Home:** `idle → listening → working → (result | confirm → result) → idle`. The mic button auto-stops after 1.4 s of silence or 9 s total.
+
+**No emoji anywhere** (repo rule): use inline SVG or Lucide / Material Symbols icons. Arrows (→) are fine.
 
 **Keep for the elderly user:** `navigator.vibrate(30)` on taps, `localStorage` for text-size preference (wrap in try/catch), the app opened via `http://localhost:8000` (mic needs a secure origin).
