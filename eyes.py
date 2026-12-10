@@ -48,13 +48,14 @@ def _parse_json(text: str) -> dict:
 
 
 def _gemini_json(system: str, parts: list) -> dict:
-    resp = client.models.generate_content(
-        model=MODEL,
-        contents=parts,
-        config=types.GenerateContentConfig(
+    import brain  # shared client + model fallback chain (free-tier quota is per model)
+    resp = brain.generate(
+        parts,
+        types.GenerateContentConfig(
             response_mime_type="application/json",
             system_instruction=system,
             temperature=0.2,
+            thinking_config=types.ThinkingConfig(thinking_level=os.getenv("EYES_THINKING", "minimal")),
         ),
     )
     return _parse_json(resp.text)
@@ -79,7 +80,9 @@ Scam heuristics (Pakistan-specific):
 - Fake job offers that ask for a fee.
 Use "scam" when clearly matching these, "suspicious" when partly matching or unsure.
 Normal bills, news, chats, settings and ordinary apps are "safe".
+A home screen, app drawer, app icons or a list of apps is ALWAYS "safe" (judge only message/web content, never the apps installed).
 If nothing meaningful is on screen, briefly describe the screen with risk "safe".
+If a message or notification is visible, focus the summary on what that message says.
 Output Urdu in Urdu script; keep it simple and warm. Output JSON only."""
 
 

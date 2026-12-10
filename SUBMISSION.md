@@ -60,6 +60,6 @@ Python, FastAPI, Uvicorn, WebSockets, Gemini API (google-genai), ADB, uiautomato
 | 0:15 | "Kal subah 6 baje alarm lagao" | Alarm set in about 1 s, Urdu reply spoken |
 | 0:30 | "Ali ko WhatsApp karo ke main late hoon" then "Haan" | Chat opens with text pre-filled, Bolo asks "Bhej doon?", sends after Haan |
 | 1:00 | (fake BISP SMS on screen) "Ye kya likha hai?" | Reads in Urdu, flags SCAM, advises not to share OTP/CNIC |
-| 1:25 | "Brightness kam karo" | Agent path; point at dashboard: marked screenshots, tap target |
+| 1:25 | "Settings mein Bluetooth ki settings kholo" | Agent path; point at dashboard: marked screenshots, tap target |
 | 1:45 | "JazzCash kholo" | Politely refused, blocked at the ADB layer |
 | 1:55 | "Bolo - phone chalao, bas bol ke." | Close |

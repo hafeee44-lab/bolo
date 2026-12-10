@@ -98,6 +98,7 @@ def connected() -> bool:
 
 # ---------------- primitives ----------------
 def tap(x: int, y: int):
+    _frame["img"] = None  # screen will change
     sh(f"input tap {int(x)} {int(y)}")
 
 
@@ -151,10 +152,34 @@ def screenshot() -> bytes:
     return adb("exec-out", "screencap", "-p", binary=True, timeout=20)
 
 
+_frame = {"t": 0.0, "img": None}
+
+
+def screen_image(max_age=1.5):
+    """PIL image of the screen via raw screencap (~4x faster than PNG). Reuses a very recent frame."""
+    from PIL import Image
+    if _frame["img"] is not None and time.time() - _frame["t"] < max_age:
+        return _frame["img"].copy()
+    raw = adb("exec-out", "screencap", binary=True, timeout=20)
+    img = None
+    try:
+        import struct
+        w, h = struct.unpack_from("<II", raw, 0)
+        hdr = len(raw) - w * h * 4
+        if 8 <= hdr <= 32 and 0 < w < 5000 and 0 < h < 5000:
+            img = Image.frombuffer("RGBA", (w, h), raw[hdr:hdr + w * h * 4], "raw", "RGBA", 0, 1).convert("RGB")
+    except Exception:
+        img = None
+    if img is None:  # fallback: PNG
+        img = Image.open(io.BytesIO(screenshot())).convert("RGB")
+    _frame.update(t=time.time(), img=img)
+    return img.copy()
+
+
 def screenshot_jpeg(width=480, marks=None, dot=None) -> bytes:
     """Downscaled JPEG; optionally draws numbered boxes (marks) and a red tap dot."""
-    from PIL import Image, ImageDraw
-    img = Image.open(io.BytesIO(screenshot())).convert("RGB")
+    from PIL import ImageDraw
+    img = screen_image()
     W, H = img.size
     if marks or dot:
         from PIL import ImageFont

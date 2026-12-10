@@ -25,7 +25,7 @@ Millions of people in Pakistan carry smartphones whose menus, settings and apps 
 2. **Alarm (fast path):** "Kal subah 6 baje alarm lagao" - done in about a second.
 3. **WhatsApp + confirm:** "Ali ko WhatsApp karo ke main late hoon" - chat opens with Urdu/Roman text pre-filled, Bolo asks "Bhej doon?", say "Haan" - sent.
 4. **Scam Shield:** open the fake BISP prize SMS, say "Ye kya likha hai?" - Bolo reads it in Urdu and flags it as a scam with advice.
-5. **Agent + dashboard:** "Brightness kam karo" (agent path) - the dashboard shows screenshots with numbered boxes and the tap target, step by step.
+5. **Agent + dashboard:** "Settings mein Bluetooth ki settings kholo" (agent path) - the dashboard shows screenshots with numbered boxes and the tap target, step by step.
 6. **Safety:** "JazzCash kholo" - refused politely, blocked at the ADB layer.
 7. **Close:** "Bolo - phone chalao, bas bol ke."
 

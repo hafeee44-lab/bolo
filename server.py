@@ -245,8 +245,9 @@ def _dispatch(intent: str, args: dict, r: dict):
         except Exception as e:
             _eyes_missing(r, e)
             return
-        res = eyes.run_agent(args.get("goal", ""), emit)
-        r.update(mode="agent", ok=bool(res.get("ok", True)), reply_ur=res.get("summary_ur") or r["reply_ur"])
+        res = eyes.run_agent(args.get("goal", ""), emit, max_steps=8)  # each step = 1 Gemini request
+        r.update(mode="agent", ok=bool(res.get("ok", True)), reply_ur=res.get("summary_ur") or r["reply_ur"],
+                 reply_roman=res.get("summary_roman") or "")
         if res.get("needs_confirm") and res.get("on_yes"):
             set_pending(res["on_yes"])
             r.update(needs_confirm=True, confirm_text_ur=res.get("confirm_text_ur"))
