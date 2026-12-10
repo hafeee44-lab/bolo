@@ -1,0 +1,28 @@
+<section id="scale" data-transition="fade">
+<p class="eyebrow">Scalability</p>
+<h2 class="in">One phone today, every phone tomorrow.</h2>
+<p class="lede in d1" style="margin-top:32px; font-size:32px">The laptop is the only part that does not scale. Move phone control onto the phone, keep the cloud stateless, and answer most commands without AI.</p>
+<div class="spacer"></div>
+<div class="cols">
+<div class="col in d2">
+<p class="num">Pilot</p>
+<p class="stat" style="font-size:64px">10–100</p>
+<p class="stat-label">users</p>
+<p style="margin-top:24px">Today’s setup, or the native app calling Gemini directly. Tune the local rules on real usage.</p>
+</div>
+<div class="col in d3">
+<p class="num">City</p>
+<p class="stat" style="font-size:64px">~10,000</p>
+<p class="stat-label">users</p>
+<p style="margin-top:24px">Native app plus a thin, stateless FastAPI API behind a load balancer. Per-user rate limits.</p>
+</div>
+<div class="col in d4">
+<p class="num">National</p>
+<p class="stat" style="font-size:64px">~1,000,000</p>
+<p class="stat-label">users</p>
+<p style="margin-top:24px">Autoscaled containers in a nearby region. Redis holds the 60-second confirm state. On-device models for common cases.</p>
+</div>
+</div>
+<div class="foot"><p>Takmeel Assist</p><p>09</p></div>
+<aside>With an Android AccessibilityService, every phone runs its own agent, so a new user adds no server-side phone-control load. Cost stays low because local rules answer everyday commands with no AI call, a lite model handles the rest, the agent is capped at 8 steps, common replies are cached, and screenshots are downscaled JPEGs of about 80 to 150 KB instead of 3 MB PNGs.</aside>
+</section>

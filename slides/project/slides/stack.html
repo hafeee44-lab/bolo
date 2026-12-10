@@ -1,0 +1,16 @@
+<section id="stack" class="alt" data-transition="fade">
+<p class="eyebrow">Tech stack</p>
+<h2 class="in">Four Python modules, one web app, one USB cable.</h2>
+<div class="spacer"></div>
+<table class="rule in d1">
+<tr><td class="k">AI</td><td>Google Gemini (google-genai): audio understanding, vision, JSON mode, model fallback chain</td></tr>
+<tr><td class="k">Server</td><td>Python 3.12, FastAPI, Uvicorn, WebSockets for the live event stream</td></tr>
+<tr><td class="k">Phone control</td><td>ADB: input, am start, uiautomator dump, screencap; scrcpy for mirroring</td></tr>
+<tr><td class="k">Voice</td><td>Browser MediaRecorder in; gTTS Urdu speech out, generated on the server</td></tr>
+<tr><td class="k">Interface</td><td>Installable PWA in vanilla JS; Noto Nastaliq Urdu; live dashboard page</td></tr>
+<tr><td class="k">Imaging</td><td>Pillow: numbered set-of-marks boxes drawn on downscaled screenshots</td></tr>
+</table>
+<div class="spacer"></div>
+<div class="foot"><p>Takmeel Assist</p><p>08</p></div>
+<aside>phone.py does all ADB work, brain.py turns speech into an intent, eyes.py runs Scam Shield and the agent loop, server.py holds the routes and the confirm gate. About 1,340 lines of Python in total.</aside>
+</section>

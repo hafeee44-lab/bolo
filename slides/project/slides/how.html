@@ -1,0 +1,49 @@
+<section id="how" data-transition="fade">
+<p class="eyebrow">How it works</p>
+<h2 class="in">Gemini sees and decides. Python acts. ADB is the cable.</h2>
+<div class="spacer"></div>
+<svg class="in d1" width="1664" height="400" viewBox="0 0 1664 400" aria-label="Architecture: the phone app sends audio or text to a FastAPI server, which asks Gemini for a JSON intent, then drives the phone over ADB and streams every step to a live dashboard over WebSocket." style="font-family:Inter, Arial, sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181B"/></marker>
+</defs>
+<rect x="1" y="20" width="360" height="120" rx="14" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+<text x="181" y="72" text-anchor="middle" font-size="28" font-weight="600" fill="#18181B">Phone app</text>
+<text x="181" y="108" text-anchor="middle" font-size="24" fill="#71717A">PWA · mic · confirm</text>
+<rect x="652" y="20" width="360" height="120" rx="14" fill="#18181B"/>
+<text x="832" y="72" text-anchor="middle" font-size="28" font-weight="600" fill="#FFFFFF">FastAPI server</text>
+<text x="832" y="108" text-anchor="middle" font-size="24" fill="#A1A1AA">laptop · confirm gate</text>
+<rect x="1303" y="20" width="360" height="120" rx="14" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+<text x="1483" y="72" text-anchor="middle" font-size="28" font-weight="600" fill="#18181B">Gemini</text>
+<text x="1483" y="108" text-anchor="middle" font-size="24" fill="#71717A">audio · vision · JSON</text>
+<rect x="1" y="270" width="360" height="120" rx="14" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+<text x="181" y="322" text-anchor="middle" font-size="28" font-weight="600" fill="#18181B">Android phone</text>
+<text x="181" y="358" text-anchor="middle" font-size="24" fill="#71717A">acts on screen</text>
+<rect x="652" y="270" width="360" height="120" rx="14" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+<text x="832" y="322" text-anchor="middle" font-size="28" font-weight="600" fill="#18181B">ADB</text>
+<text x="832" y="358" text-anchor="middle" font-size="24" fill="#71717A">tap · type · intents</text>
+<rect x="1303" y="270" width="360" height="120" rx="14" fill="#FAFAFA" stroke="#A1A1AA" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1483" y="322" text-anchor="middle" font-size="28" font-weight="600" fill="#18181B">Live dashboard</text>
+<text x="1483" y="358" text-anchor="middle" font-size="24" fill="#71717A">what the AI sees</text>
+<line x1="366" y1="62" x2="644" y2="62" stroke="#18181B" stroke-width="2" marker-end="url(#ah)"/>
+<text x="505" y="48" text-anchor="middle" font-size="24" fill="#3F3F46">audio / text</text>
+<line x1="644" y1="100" x2="366" y2="100" stroke="#18181B" stroke-width="2" marker-end="url(#ah)"/>
+<text x="505" y="130" text-anchor="middle" font-size="24" fill="#3F3F46">Urdu reply + voice</text>
+<line x1="1017" y1="62" x2="1295" y2="62" stroke="#18181B" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1156" y="48" text-anchor="middle" font-size="24" fill="#3F3F46">voice + memory</text>
+<line x1="1295" y1="100" x2="1017" y2="100" stroke="#18181B" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1156" y="130" text-anchor="middle" font-size="24" fill="#3F3F46">JSON intent</text>
+<line x1="832" y1="145" x2="832" y2="262" stroke="#18181B" stroke-width="2" marker-end="url(#ah)"/>
+<text x="852" y="212" font-size="24" fill="#3F3F46">recipe or agent step</text>
+<line x1="647" y1="330" x2="369" y2="330" stroke="#18181B" stroke-width="2" marker-end="url(#ah)"/>
+<text x="505" y="316" text-anchor="middle" font-size="24" fill="#3F3F46">USB</text>
+<path d="M1012 140 L1483 262" stroke="#A1A1AA" stroke-width="2" stroke-dasharray="8 6" fill="none" marker-end="url(#ah)"/>
+<text x="1240" y="186" font-size="24" fill="#71717A">WebSocket /events</text>
+</svg>
+<div class="spacer"></div>
+<table class="rule in d2">
+<tr><td class="k">Fast</td><td>Alarm, call, WhatsApp, SMS, YouTube, volume: local rules first, then one AI call</td><td>~1–3 s</td></tr>
+<tr><td class="k">Agent</td><td>Anything else: screenshot, numbered elements, one tap per step (capped at 8)</td><td>~10 s / step</td></tr>
+</table>
+<div class="foot"><p>Takmeel Assist</p><p>04</p></div>
+<aside>The phone opens the app at localhost:8000 through adb reverse, so the mic works on a secure origin. The server sends the audio straight to Gemini, which returns a JSON intent. Common tasks run a fixed ADB recipe in one to three seconds. Anything else goes to the agent loop: screenshot plus numbered UI elements, Gemini picks one element number per step. Picking a number instead of guessing pixels is what makes the taps reliable.</aside>
+</section>

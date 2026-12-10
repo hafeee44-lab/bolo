@@ -1,0 +1,16 @@
+<section id="safety" data-transition="fade">
+<p class="eyebrow">Safety and privacy</p>
+<h2 class="in">Safety is enforced in the code, not in the prompt.</h2>
+<div class="spacer"></div>
+<table class="rule in d1">
+<tr><td class="k">Asks first</td><td>Send, call, delete and post wait as one pending action. Only a spoken “Haan” runs it.</td></tr>
+<tr><td class="k">Money is off-limits</td><td>10 banking and wallet apps are refused in the phone layer: JazzCash, Easypaisa, banks.</td></tr>
+<tr><td class="k">Bounded agent</td><td>Every screen task is capped at 8 steps, then it stops and apologises.</td></tr>
+<tr><td class="k">Nothing kept</td><td>Voice and screenshots are never saved to disk. No account, no cloud database.</td></tr>
+<tr><td class="k">Minimal sharing</td><td>Contacts are looked up on the phone. Phone numbers are never sent to Gemini.</td></tr>
+<tr><td class="k">Local link</td><td>Phone and laptop talk over USB, not Wi-Fi. The API key stays in a git-ignored file.</td></tr>
+</table>
+<div class="spacer"></div>
+<div class="foot"><p>Takmeel Assist</p><p>07</p></div>
+<aside>The confirm gate lives on the server: only POST /confirm with yes true can run the pending action. Banking packages are blocked inside phone.open_app itself, so no prompt can route around it. The privacy policy and terms are in the repo under docs. Prototype note: it uses the free Gemini tier, so users are told not to use it on screens they would not share with Google; production would use the paid tier and move speech on-device.</aside>
+</section>

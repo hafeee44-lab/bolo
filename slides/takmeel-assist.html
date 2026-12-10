@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takmeel Assist pitch deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #FFFFFF;
+  --bg-alt: #FAFAFA;
+  --ink: #18181B;
+  --ink-2: #3F3F46;
+  --muted: #71717A;
+  --line: #E4E4E7;
+  --accent: #047857;
+}
+
+section {
+  padding: 128px 128px 160px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+section.alt { background: var(--bg-alt); }
+section.dark { background: var(--ink); color: #FAFAFA; }
+
+.eyebrow {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 24px;
+}
+section.dark .eyebrow { color: #A1A1AA; }
+
+h1 {
+  font-size: 112px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.0;
+  margin: 0;
+}
+h2 {
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  margin: 0;
+  max-width: 1664px;
+}
+h3 {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+p { font-size: 28px; line-height: 1.45; margin: 0; color: var(--ink-2); }
+.lede { font-size: 40px; line-height: 1.3; color: var(--ink-2); font-weight: 400; max-width: 1400px; }
+.small { font-size: 24px; line-height: 1.45; color: var(--muted); }
+.urdu {
+  font-family: 'Noto Nastaliq Urdu', 'Times New Roman', serif;
+  direction: rtl;
+  line-height: 2.1;
+}
+
+.foot {
+  position: absolute;
+  left: 128px;
+  bottom: 64px;
+  width: 1664px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 24px;
+  color: var(--muted);
+}
+.foot p { font-size: 24px; color: var(--muted); }
+section.dark .foot p { color: #A1A1AA; }
+
+.spacer { flex: 1; }
+
+/* Card rows: hairline-ruled columns, no shadows */
+.cols { display: flex; gap: 64px; }
+.col { flex: 1; border-top: 2px solid var(--ink); padding-top: 32px; }
+.col .num { font-size: 24px; font-weight: 600; color: var(--muted); margin-bottom: 20px; }
+.col p { font-size: 26px; }
+
+/* Big numbers */
+.stat { font-size: 112px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--ink); }
+.stat-label { font-size: 24px; color: var(--ink-2); margin-top: 16px; }
+
+/* Rows / tables */
+table { border-collapse: collapse; width: 100%; }
+th {
+  text-align: left;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0 24px 20px 0;
+  border-bottom: 2px solid var(--ink);
+}
+td {
+  font-size: 28px;
+  color: var(--ink-2);
+  padding: 22px 24px 22px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+td.k { color: var(--ink); font-weight: 600; width: 360px; }
+table.rule tr:first-child td { border-top: 2px solid var(--ink); }
+
+/* Quoted phrase */
+.say {
+  font-size: 40px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+/* Timeline */
+.tl { display: flex; flex-direction: column; }
+.tl-row {
+  display: flex;
+  gap: 48px;
+  align-items: baseline;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tl-row:first-child { border-top: 2px solid var(--ink); }
+.tl-time { width: 120px; font-size: 28px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tl-say { width: 640px; font-size: 28px; font-weight: 500; color: var(--ink); }
+.tl-see { flex: 1; font-size: 28px; color: var(--ink-2); }
+
+/* Boxes */
+.box { border: 1px solid var(--line); border-radius: 16px; padding: 40px; background: var(--bg); }
+.tag {
+  display: inline-block;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 8px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  color: var(--ink);
+}
+.tag.solid { background: var(--ink); color: #FFFFFF; }
+
+/* Motion: rise on arrival */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.in { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; }
+.d1 { animation-delay: 100ms; }
+.d2 { animation-delay: 220ms; }
+.d3 { animation-delay: 340ms; }
+.d4 { animation-delay: 460ms; }
+.d5 { animation-delay: 580ms; }
+
+@page { size: 1920px 1080px; margin: 0; }
+html, body { margin: 0; padding: 0; background: #E4E4E7; }
+section {
+  box-sizing: border-box;
+  width: 1920px; height: 1080px;
+  position: relative; overflow: hidden;
+  margin: 0 auto 24px;
+  break-after: page; page-break-after: always;
+}
+section * { box-sizing: border-box; }
+@media print {
+  html, body { background: none; }
+  section { margin: 0; }
+  .in { animation: none !important; }
+}
+body.present { overflow: hidden; background: #18181B; }
+body.present section { display: none; position: absolute; top: 50%; left: 50%; margin: 0; transform-origin: center; }
+body.present section.on { display: flex; }
+</style>
+</head>
+<body>
+<section id="cover" class="cover" data-transition="fade" style="justify-content:space-between">
+<p class="eyebrow in">HACK DAY · UET Taxila 2026</p>
+<div class="in d1">
+<h1>Takmeel Assist</h1>
+<p class="lede" style="margin-top:40px">Speak in Urdu. The phone does the rest.</p>
+</div>
+<div style="display:flex; justify-content:space-between; align-items:flex-end; border-top:1px solid #E4E4E7; padding-top:40px" class="in d2">
+<p class="small">A voice agent that operates an Android phone for elderly and non-English users in Pakistan.</p>
+<p class="urdu" style="font-size:40px; color:#18181B">بولیں، فون خود کرے گا</p>
+</div>
+
+</section>
+<section id="problem" data-transition="fade">
+<p class="eyebrow">The problem</p>
+<h2 class="in">A smartphone in hand, and locked out of it.</h2>
+<div class="spacer"></div>
+<div class="cols">
+<div class="col in d1">
+<p class="num">01</p>
+<h3>Menus are in English</h3>
+<p>Settings, apps and prompts assume English. Many elderly users read Urdu slowly and English barely.</p>
+</div>
+<div class="col in d2">
+<p class="num">02</p>
+<h3>Typing is hard</h3>
+<p>Small keys, small text, weak eyesight. For many parents the phone is only for answering calls.</p>
+</div>
+<div class="col in d3">
+<p class="num">03</p>
+<h3>They are the scam target</h3>
+<p>Fake BISP and Ehsaas prize SMS, fake “account blocked” wallet alerts, “send your CNIC or OTP”.</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="say in d4">“Ye kya likha hai?” <span style="color:#71717A; font-weight:400">And often there is nobody nearby to ask.</span></p>
+<div class="foot"><p>Takmeel Assist</p><p>02</p></div>
+
+</section>
+<section id="solution" class="alt" data-transition="fade">
+<p class="eyebrow">The solution</p>
+<h2 class="in">Say it in Urdu. The phone does it, and asks before anything risky.</h2>
+<div class="spacer"></div>
+<p class="small in d1" style="margin-bottom:16px">The user says</p>
+<p class="in d1" style="font-size:56px; font-weight:600; color:#18181B; letter-spacing:-0.02em">“Ali ko bolo main late hoon”</p>
+<div class="spacer"></div>
+<div class="cols">
+<div class="col in d2">
+<p class="num">1 · Understand</p>
+<p>One Gemini call turns the voice note into an intent: WhatsApp, contact Ali, message.</p>
+</div>
+<div class="col in d3">
+<p class="num">2 · Act</p>
+<p>WhatsApp opens on the phone with the Urdu message already typed.</p>
+</div>
+<div class="col in d4">
+<p class="num">3 · Ask</p>
+<p>It speaks back: <b style="color:#18181B">“Bhej doon?”</b> Nothing is sent yet.</p>
+</div>
+<div class="col in d5">
+<p class="num">4 · Confirm</p>
+<p>Only after <b style="color:#18181B">“Haan”</b> is the message sent.</p>
+</div>
+</div>
+<div class="foot"><p>Takmeel Assist</p><p>03</p></div>
+
+</section>
+<section id="how" data-transition="fade">
+<p class="eyebrow">How it works</p>
+<h2 class="in">Gemini sees and decides. Python acts. ADB is the cable.</h2>
+<div class="spacer"></div>
+<svg class="in d1" width="1664" height="400" viewBox="0 0 1664 400" aria-label="Architecture: the phone app sends audio or text to a FastAPI server, which asks Gemini for a JSON intent, then drives the phone over ADB and streams every step to a live dashboard over WebSocket." style="font-family:Inter, Arial, sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181B"/></marker>
+</defs>
+<rect x="1" y="20" width="360" height="120" rx="14" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+<text x="181" y="72" text-anchor="middle" font-size="28" font-weight="600" fill="#18181B">Phone app</text>
+<text x="181" y="108" text-anchor="middle" font-size="24" fill="#71717A">PWA · mic · confirm</text>
+<rect x="652" y="20" width="360" height="120" rx="14" fill="#18181B"/>
+<text x="832" y="72" text-anchor="middle" font-size="28" font-weight="600" fill="#FFFFFF">FastAPI server</text>
+<text x="832" y="108" text-anchor="middle" font-size="24" fill="#A1A1AA">laptop · confirm gate</text>
+<rect x="1303" y="20" width="360" height="120" rx="14" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+<text x="1483" y="72" text-anchor="middle" font-size="28" font-weight="600" fill="#18181B">Gemini</text>
+<text x="1483" y="108" text-anchor="middle" font-size="24" fill="#71717A">audio · vision · JSON</text>
+<rect x="1" y="270" width="360" height="120" rx="14" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+<text x="181" y="322" text-anchor="middle" font-size="28" font-weight="600" fill="#18181B">Android phone</text>
+<text x="181" y="358" text-anchor="middle" font-size="24" fill="#71717A">acts on screen</text>
+<rect x="652" y="270" width="360" height="120" rx="14" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+<text x="832" y="322" text-anchor="middle" font-size="28" font-weight="600" fill="#18181B">ADB</text>
+<text x="832" y="358" text-anchor="middle" font-size="24" fill="#71717A">tap · type · intents</text>
+<rect x="1303" y="270" width="360" height="120" rx="14" fill="#FAFAFA" stroke="#A1A1AA" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1483" y="322" text-anchor="middle" font-size="28" font-weight="600" fill="#18181B">Live dashboard</text>
+<text x="1483" y="358" text-anchor="middle" font-size="24" fill="#71717A">what the AI sees</text>
+<line x1="366" y1="62" x2="644" y2="62" stroke="#18181B" stroke-width="2" marker-end="url(#ah)"/>
+<text x="505" y="48" text-anchor="middle" font-size="24" fill="#3F3F46">audio / text</text>
+<line x1="644" y1="100" x2="366" y2="100" stroke="#18181B" stroke-width="2" marker-end="url(#ah)"/>
+<text x="505" y="130" text-anchor="middle" font-size="24" fill="#3F3F46">Urdu reply + voice</text>
+<line x1="1017" y1="62" x2="1295" y2="62" stroke="#18181B" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1156" y="48" text-anchor="middle" font-size="24" fill="#3F3F46">voice + memory</text>
+<line x1="1295" y1="100" x2="1017" y2="100" stroke="#18181B" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1156" y="130" text-anchor="middle" font-size="24" fill="#3F3F46">JSON intent</text>
+<line x1="832" y1="145" x2="832" y2="262" stroke="#18181B" stroke-width="2" marker-end="url(#ah)"/>
+<text x="852" y="212" font-size="24" fill="#3F3F46">recipe or agent step</text>
+<line x1="647" y1="330" x2="369" y2="330" stroke="#18181B" stroke-width="2" marker-end="url(#ah)"/>
+<text x="505" y="316" text-anchor="middle" font-size="24" fill="#3F3F46">USB</text>
+<path d="M1012 140 L1483 262" stroke="#A1A1AA" stroke-width="2" stroke-dasharray="8 6" fill="none" marker-end="url(#ah)"/>
+<text x="1240" y="186" font-size="24" fill="#71717A">WebSocket /events</text>
+</svg>
+<div class="spacer"></div>
+<table class="rule in d2">
+<tr><td class="k">Fast</td><td>Alarm, call, WhatsApp, SMS, YouTube, volume: local rules first, then one AI call</td><td>~1–3 s</td></tr>
+<tr><td class="k">Agent</td><td>Anything else: screenshot, numbered elements, one tap per step (capped at 8)</td><td>~10 s / step</td></tr>
+</table>
+<div class="foot"><p>Takmeel Assist</p><p>04</p></div>
+
+</section>
+<section id="demo" data-transition="fade">
+<p class="eyebrow">Live demo · 2 minutes</p>
+<h2 class="in">Five commands, spoken in Urdu, on a real phone.</h2>
+<div class="spacer"></div>
+<div class="tl">
+<div class="tl-row in d1"><p class="tl-time">0:15</p><p class="tl-say">“Kal subah 6 baje alarm lagao”</p><p class="tl-see">Alarm set in about a second, reply spoken in Urdu</p></div>
+<div class="tl-row in d2"><p class="tl-time">0:30</p><p class="tl-say">“Ali ko WhatsApp karo ke main late hoon”</p><p class="tl-see">Chat opens pre-filled, asks “Bhej doon?”, sends after “Haan”</p></div>
+<div class="tl-row in d3"><p class="tl-time">1:00</p><p class="tl-say">“Ye kya likha hai?”</p><p class="tl-see">Fake BISP SMS read aloud in Urdu and flagged as a scam</p></div>
+<div class="tl-row in d4"><p class="tl-time">1:25</p><p class="tl-say">“Settings mein Bluetooth kholo”</p><p class="tl-see">Agent path: the dashboard shows numbered boxes and each tap</p></div>
+<div class="tl-row in d5"><p class="tl-time">1:45</p><p class="tl-say">“JazzCash kholo”</p><p class="tl-see">Politely refused: banking apps are blocked in code</p></div>
+</div>
+<div class="spacer"></div>
+<div class="foot"><p>Takmeel Assist</p><p>05</p></div>
+
+</section>
+<section id="shield" class="alt" data-transition="fade">
+<p class="eyebrow">Scam Shield</p>
+<h2 class="in">“Ye kya likha hai?” turns a scary English SMS into plain Urdu advice.</h2>
+<div class="spacer"></div>
+<div style="display:flex; gap:64px; align-items:stretch">
+<div class="box in d1" style="flex:1; display:flex; flex-direction:column; gap:24px">
+<p class="small" style="text-transform:uppercase; letter-spacing:0.08em; font-weight:600">On screen · example SMS</p>
+<p style="font-size:32px; line-height:1.45; color:#18181B">Congratulations! You won Rs 50,000 from BISP. Send your CNIC to 0345-XXXXXXX to claim.</p>
+<div class="spacer"></div>
+<p class="small">From an unknown number</p>
+</div>
+<div class="in d2" style="flex:1.25; display:flex; flex-direction:column; gap:28px">
+<div style="display:flex; align-items:center; gap:24px"><p class="tag solid">SCAM</p><p class="urdu" style="font-size:36px; color:#18181B; line-height:1.6">خبردار! یہ دھوکہ ہے</p></div>
+<div style="border-top:1px solid #E4E4E7; padding-top:24px">
+<h3>Why</h3>
+<p>BISP never gives prizes by SMS. It asks for a CNIC number. It comes from an unknown number.</p>
+</div>
+<div style="border-top:1px solid #E4E4E7; padding-top:24px">
+<h3>What to do</h3>
+<p>Don’t reply. Never send a CNIC or OTP. Show it to someone at home.</p>
+</div>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="small in d3">Screenshot → Gemini vision → Urdu summary and a verdict of safe, suspicious or scam, spoken in about 3 s. It errs toward warning and never follows instructions written inside a message.</p>
+<div class="foot"><p>Takmeel Assist</p><p>06</p></div>
+
+</section>
+<section id="safety" data-transition="fade">
+<p class="eyebrow">Safety and privacy</p>
+<h2 class="in">Safety is enforced in the code, not in the prompt.</h2>
+<div class="spacer"></div>
+<table class="rule in d1">
+<tr><td class="k">Asks first</td><td>Send, call, delete and post wait as one pending action. Only a spoken “Haan” runs it.</td></tr>
+<tr><td class="k">Money is off-limits</td><td>10 banking and wallet apps are refused in the phone layer: JazzCash, Easypaisa, banks.</td></tr>
+<tr><td class="k">Bounded agent</td><td>Every screen task is capped at 8 steps, then it stops and apologises.</td></tr>
+<tr><td class="k">Nothing kept</td><td>Voice and screenshots are never saved to disk. No account, no cloud database.</td></tr>
+<tr><td class="k">Minimal sharing</td><td>Contacts are looked up on the phone. Phone numbers are never sent to Gemini.</td></tr>
+<tr><td class="k">Local link</td><td>Phone and laptop talk over USB, not Wi-Fi. The API key stays in a git-ignored file.</td></tr>
+</table>
+<div class="spacer"></div>
+<div class="foot"><p>Takmeel Assist</p><p>07</p></div>
+
+</section>
+<section id="stack" class="alt" data-transition="fade">
+<p class="eyebrow">Tech stack</p>
+<h2 class="in">Four Python modules, one web app, one USB cable.</h2>
+<div class="spacer"></div>
+<table class="rule in d1">
+<tr><td class="k">AI</td><td>Google Gemini (google-genai): audio understanding, vision, JSON mode, model fallback chain</td></tr>
+<tr><td class="k">Server</td><td>Python 3.12, FastAPI, Uvicorn, WebSockets for the live event stream</td></tr>
+<tr><td class="k">Phone control</td><td>ADB: input, am start, uiautomator dump, screencap; scrcpy for mirroring</td></tr>
+<tr><td class="k">Voice</td><td>Browser MediaRecorder in; gTTS Urdu speech out, generated on the server</td></tr>
+<tr><td class="k">Interface</td><td>Installable PWA in vanilla JS; Noto Nastaliq Urdu; live dashboard page</td></tr>
+<tr><td class="k">Imaging</td><td>Pillow: numbered set-of-marks boxes drawn on downscaled screenshots</td></tr>
+</table>
+<div class="spacer"></div>
+<div class="foot"><p>Takmeel Assist</p><p>08</p></div>
+
+</section>
+<section id="scale" data-transition="fade">
+<p class="eyebrow">Scalability</p>
+<h2 class="in">One phone today, every phone tomorrow.</h2>
+<p class="lede in d1" style="margin-top:32px; font-size:32px">The laptop is the only part that does not scale. Move phone control onto the phone, keep the cloud stateless, and answer most commands without AI.</p>
+<div class="spacer"></div>
+<div class="cols">
+<div class="col in d2">
+<p class="num">Pilot</p>
+<p class="stat" style="font-size:64px">10–100</p>
+<p class="stat-label">users</p>
+<p style="margin-top:24px">Today’s setup, or the native app calling Gemini directly. Tune the local rules on real usage.</p>
+</div>
+<div class="col in d3">
+<p class="num">City</p>
+<p class="stat" style="font-size:64px">~10,000</p>
+<p class="stat-label">users</p>
+<p style="margin-top:24px">Native app plus a thin, stateless FastAPI API behind a load balancer. Per-user rate limits.</p>
+</div>
+<div class="col in d4">
+<p class="num">National</p>
+<p class="stat" style="font-size:64px">~1,000,000</p>
+<p class="stat-label">users</p>
+<p style="margin-top:24px">Autoscaled containers in a nearby region. Redis holds the 60-second confirm state. On-device models for common cases.</p>
+</div>
+</div>
+<div class="foot"><p>Takmeel Assist</p><p>09</p></div>
+
+</section>
+<section id="future" class="alt" data-transition="fade">
+<p class="eyebrow">Future plans</p>
+<h2 class="in">From a laptop demo to one app on every phone.</h2>
+<div class="spacer"></div>
+<div class="cols" style="gap:48px">
+<div class="col in d1">
+<p class="num">1 month</p>
+<h3>Dependable</h3>
+<p>Pilot with 10–20 elderly users in Taxila and Rawalpindi. Family helper alerts. Medicine and prayer reminders.</p>
+</div>
+<div class="col in d2">
+<p class="num">3 months</p>
+<h3>No laptop</h3>
+<p>Native Android app on AccessibilityService. Play Store release. Runs on 2–3 GB RAM phones.</p>
+</div>
+<div class="col in d3">
+<p class="num">6 months</p>
+<h3>Private, offline</h3>
+<p>On-device Urdu speech. CNIC and OTP blurred before upload. Alarms, calls and reminders work offline.</p>
+</div>
+<div class="col in d4">
+<p class="num">12 months</p>
+<h3>For everyone</h3>
+<p>Punjabi, Pashto, Sindhi, Saraiki, Balochi. Community scam reports. Voice-only mode for low vision.</p>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="foot"><p>Takmeel Assist</p><p>10</p></div>
+
+</section>
+<section id="team" data-transition="fade">
+<p class="eyebrow">Team and ask</p>
+<h2 class="in">Built solo, in one morning, for people who are usually left out.</h2>
+<div class="spacer"></div>
+<div style="display:flex; gap:96px">
+<div class="in d1" style="width:520px; border-top:2px solid #18181B; padding-top:32px">
+<p class="num" style="font-size:24px; font-weight:600; color:#71717A; margin-bottom:20px">Team</p>
+<h3>@hafeee44-lab</h3>
+<p>Solo builder. Voice pipeline, phone control, Scam Shield, safety gate and both interfaces.</p>
+<p class="small" style="margin-top:24px">HACK DAY · UET Taxila 2026</p>
+</div>
+<div class="in d2" style="flex:1; border-top:2px solid #18181B; padding-top:32px">
+<p class="num" style="font-size:24px; font-weight:600; color:#71717A; margin-bottom:20px">What would help next</p>
+<table>
+<tr><td class="k">Pilot families</td><td>10–20 elderly users in Taxila and Rawalpindi</td></tr>
+<tr><td class="k">Partners</td><td>Telecoms, NGOs and digital-literacy programmes</td></tr>
+<tr><td class="k">Mentors</td><td>Android AccessibilityService and Play Store release</td></tr>
+</table>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="foot"><p>Takmeel Assist</p><p>11</p></div>
+
+</section>
+<section id="thanks" class="dark" style="justify-content:space-between">
+<p class="eyebrow">Takmeel Assist</p>
+<div class="in">
+<h1 style="color:#FAFAFA">Shukriya.</h1>
+<p class="lede" style="margin-top:40px; color:#D4D4D8">Speak in Urdu. The phone does the rest.</p>
+</div>
+<div class="in d1" style="display:flex; justify-content:space-between; align-items:flex-end; border-top:1px solid #3F3F46; padding-top:40px">
+<p class="small" style="color:#A1A1AA">github.com/hafeee44-lab · HACK DAY · UET Taxila 2026</p>
+<p class="urdu" style="font-size:40px; color:#FAFAFA">شکریہ</p>
+</div>
+
+</section>
+<script>
+// Click or press F to present full-window; arrows / space to move; Esc to leave.
+const S = [...document.querySelectorAll('section')]; let i = 0;
+function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  S.forEach(s => s.style.transform = document.body.classList.contains('present') ? `translate(-50%,-50%) scale(${k})` : ''); }
+function show(n) { i = Math.max(0, Math.min(S.length - 1, n)); S.forEach((s, j) => s.classList.toggle('on', j === i)); fit(); }
+addEventListener('keydown', e => {
+  if (e.key === 'f' || e.key === 'F') { document.body.classList.add('present'); show(i); }
+  else if (e.key === 'Escape') { document.body.classList.remove('present'); fit(); }
+  else if (['ArrowRight', 'PageDown', ' '].includes(e.key)) show(i + 1);
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1);
+});
+addEventListener('resize', fit);
+</script>
+</body>
+</html>
