@@ -1,4 +1,4 @@
-"""Bolo brain: one Gemini call turns Urdu speech/text into an intent + reply."""
+"""Takmeel Assist brain: one Gemini call turns Urdu speech/text into an intent + reply."""
 import json
 import os
 import re
@@ -93,7 +93,7 @@ def _system_prompt() -> str:
     people = "\n".join(f'- {p["nick"]} ({p["name"]}, {p["relation"]})' for p in mem.get("people", []))
     facts = "\n".join(f"- {f}" for f in mem.get("facts", []))
     now = datetime.now(ZoneInfo("Asia/Karachi")).strftime("%A %Y-%m-%d %H:%M")
-    return f"""You are Bolo, a warm, respectful Urdu phone assistant for elderly and non-English users in Pakistan (address user as 'aap', use 'ji'). The user speaks Urdu, Roman Urdu, Punjabi-flavoured Urdu, or English.
+    return f"""You are Takmeel Assist, a warm, respectful Urdu phone assistant for elderly and non-English users in Pakistan (address user as 'aap', use 'ji'). The user speaks Urdu, Roman Urdu, Punjabi-flavoured Urdu, or English.
 
 Current date/time (Asia/Karachi): {now}. Use it to resolve "kal subah 6 baje" -> hour 6 (24h clock), "shaam 5 baje" -> 17, etc.
 
@@ -169,7 +169,7 @@ def quick_rules(text: str):
             return None
         if re.search(r"shaam|sham|raat|dopahar|dopehar|evening|night", t) and hour < 12:
             hour += 12
-        label = "Bolo"
+        label = "Takmeel Assist"
         return _r(text, "alarm", {"hour": hour, "minute": minute, "label": label},
                   f"جی، {hour % 12 or 12}:{minute:02d} بجے کا الارم لگا دیا", f"Ji, {hour % 12 or 12}:{minute:02d} baje ka alarm laga diya")
     m = re.search(r"^\s*(.+?) ko (?:whatsapp|whats app|message|msg|bolo|batao|kaho|likho)(?: karo| kar do| kardo)?(?: ke| k| ki| kay| that)? (.+?)\s*$", t)

@@ -1,9 +1,9 @@
-# AGENTS.md: handoff notes for any AI coding agent picking up Bolo
+# AGENTS.md: handoff notes for any AI coding agent picking up Takmeel Assist
 
 Read this first, then `CONTRACT.md` (the API + file-ownership contract) and `README.md` (pitch + demo).
 
 ## What this is
-**Bolo** ("Phone chalao, bas bol ke"): an Urdu / Roman-Urdu voice agent that operates an Android phone over ADB
+**Takmeel Assist** ("Phone chalao, bas bol ke"): an Urdu / Roman-Urdu voice agent that operates an Android phone over ADB
 for elderly and non-English users in Pakistan. Built at HACK DAY UET Taxila 2026 (solo builder, ~2 h, submit on MLH by 12:00).
 
 Flow: phone Chrome PWA (`http://localhost:8000` via `adb reverse`) → FastAPI `server.py` on the laptop →
@@ -34,7 +34,7 @@ Gemini (`brain.py`: audio/text → JSON intent; `eyes.py`: screenshot → Urdu s
 ```powershell
 .\run.ps1          # or .\run.ps1 -Mirror
 ```
-Phone: Chrome → `http://localhost:8000` → ⋮ → Add to Home screen ("Bolo"). Dashboard: `http://localhost:8000/dashboard`.
+Phone: Chrome → `http://localhost:8000` → ⋮ → Add to Home screen ("Takmeel Assist"). Dashboard: `http://localhost:8000/dashboard`.
 Mic only works over `localhost` (secure origin), so always use `adb reverse`, never the laptop IP.
 
 ## Rules that must not be broken

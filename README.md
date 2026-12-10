@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="Bolo: Phone chalao, bas bol ke" width="100%">
+<img src="docs/banner.svg" alt="Takmeel Assist: Phone chalao, bas bol ke" width="100%">
 
 <br>
 
@@ -14,7 +14,7 @@
 
 **Everyone built chatbots that talk. We built one that _does_.**
 
-[Features](#features) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Safety](#safety-by-design) · [Quick start](#quick-start) · [Demo](#2-minute-demo) · [API](#api)
+[Features](#features) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Safety](#safety-by-design) · [Quick start](#quick-start) · [Demo](#2-minute-demo) · [API](#api) · [Privacy](docs/PRIVACY.md) · [Terms](docs/TERMS.md)
 
 </div>
 
@@ -26,7 +26,7 @@ Millions of people in Pakistan carry a smartphone they can't fully use. Menus ar
 
 ## The solution
 
-**Bolo** (بولو, "speak") is an Urdu voice agent that **operates the phone for you**. You speak naturally in Urdu, Roman Urdu or a mix. Bolo understands, then opens apps, taps, types, reads the screen aloud and warns you about scams. It **always asks before anything risky.**
+**Takmeel Assist** (تکمیل اسسٹ; *takmeel* means "completion": it completes the task for you) is an Urdu voice agent that **operates the phone for you**. You speak naturally in Urdu, Roman Urdu or a mix. Takmeel Assist understands, then opens apps, taps, types, reads the screen aloud and warns you about scams. It **always asks before anything risky.**
 
 > *"Ali ko bolo main late hoon"* → WhatsApp opens, the message is typed in Urdu → **"Bhej doon?"** → *"Haan"* → sent.
 
@@ -36,12 +36,12 @@ Millions of people in Pakistan carry a smartphone they can't fully use. Menus ar
 |---|---|
 | **Urdu voice in, Urdu voice out** | One Gemini call turns speech into an intent. Replies are spoken back in natural Urdu (server-side TTS, since Android has no good Urdu voice). |
 | **Fast path** | Alarm, timer, call, WhatsApp, SMS, YouTube, open app, battery, volume, brightness in **~1–3 s** through fixed ADB recipes. |
-| **Screen agent** | For anything else Bolo *looks* at the screen, numbers every UI element (set-of-marks) and acts one step at a time (max 15 steps). |
+| **Screen agent** | For anything else Takmeel Assist *looks* at the screen, numbers every UI element (set-of-marks) and acts one step at a time (max 15 steps). |
 | **Scam Shield** | *"Ye kya likha hai?"* reads any SMS or screen aloud in Urdu and flags it as **safe / suspicious / scam**, with plain advice ("apna CNIC kisi ko na bhejein"). |
 | **"AI ki aankhein" dashboard** | A live view for the room: marked screenshots, the exact element tapped, and every reasoning step, streamed over WebSocket. |
 | **Safety in code** | Banking and payment apps are blocked at the ADB layer. Every send or call needs an explicit **Haan**. |
 | **Contact memory** | "Ammi" → *Mom Jaan*, "Doctor Sahab" → *Dr. Aslam*, so the user never has to repeat themselves. |
-| **Installable app** | A big-text, big-button PWA (Nastaliq Urdu + Poppins) that sits on the home screen as **Bolo**. |
+| **Installable app** | A big-text, big-button PWA (Nastaliq Urdu + Poppins) that sits on the home screen as **Takmeel Assist**. |
 
 ## Screenshots
 
@@ -50,18 +50,18 @@ Millions of people in Pakistan carry a smartphone they can't fully use. Menus ar
   <tr>
     <td align="center"><img src="docs/screenshots/home.jpg" width="230" alt="Home: tap the orb and speak"><br><sub><b>Talk</b>: tap the orb and speak</sub></td>
     <td align="center"><img src="docs/screenshots/shortcuts.jpg" width="230" alt="One-tap shortcuts"><br><sub><b>Shortcuts</b>: one tap, done</sub></td>
-    <td align="center"><img src="docs/screenshots/activity.jpg" width="230" alt="Activity log"><br><sub><b>Activity</b>: everything Bolo did</sub></td>
+    <td align="center"><img src="docs/screenshots/activity.jpg" width="230" alt="Activity log"><br><sub><b>Activity</b>: everything Takmeel Assist did</sub></td>
   </tr>
 </table>
 <img src="docs/screenshots/dashboard.jpg" width="760" alt="Live dashboard showing the agent reasoning and tapping">
-<br><sub><b>AI ki aankhein</b>: the live dashboard shows Bolo seeing numbered elements, reasoning, and tapping</sub>
+<br><sub><b>AI ki aankhein</b>: the live dashboard shows Takmeel Assist seeing numbered elements, reasoning, and tapping</sub>
 </div>
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    U(["User speaks Urdu"]) --> P["Bolo PWA<br/>mic · confirm sheet"]
+    U(["User speaks Urdu"]) --> P["Takmeel Assist PWA<br/>mic · confirm sheet"]
     P -- "audio / text<br/>(USB · adb reverse)" --> S["FastAPI server"]
     S -- "audio + memory" --> G{{"Gemini"}}
     G -- "JSON intent" --> S
@@ -108,7 +108,7 @@ Picking **an element number** instead of guessing pixel coordinates is what make
 - **Confirm before acting.** Sending, calling, deleting and posting are held as a single *pending action* on the server. Only an explicit **Haan** (`POST /confirm`) can run it.
 - **Money is off-limits.** JazzCash, Easypaisa, SadaPay, NayaPay and bank apps are refused in `phone.open_app()` itself, not just in the prompt.
 - **Scam Shield errs toward warning**, and never follows instructions written inside a message.
-- **Bounded agent.** A hard limit of 15 steps, then Bolo stops and apologises.
+- **Bounded agent.** A hard limit of 15 steps, then Takmeel Assist stops and apologises.
 - **Secrets stay local.** The Gemini key lives in `.env`, which is git-ignored.
 
 ## Tech stack
@@ -156,7 +156,7 @@ Then:
 
 ## Try saying
 
-| Say | Bolo does |
+| Say | Takmeel Assist does |
 |---|---|
 | *Kal subah 6 baje alarm lagao* | Sets a 6:00 AM alarm |
 | *Ali ko bolo main late hoon* | Opens WhatsApp with the message typed → asks **Bhej doon?** |
@@ -176,7 +176,7 @@ Then:
 | 1:00 | *(fake BISP SMS on screen)* *Ye kya likha hai?* | Read aloud in Urdu, flagged **SCAM**, "OTP/CNIC kisi ko na dein" |
 | 1:25 | *Settings mein Bluetooth ki settings kholo* | Agent path: the dashboard shows numbered boxes and each tap |
 | 1:45 | *JazzCash kholo* | Politely refused, blocked at the ADB layer |
-| 1:55 | *"Bolo: phone chalao, bas bol ke."* | Close |
+| 1:55 | *"Takmeel Assist: phone chalao, bas bol ke."* | Close |
 
 ## API
 
@@ -224,8 +224,17 @@ bolo/
 - [ ] Native Android app on an **AccessibilityService** (no laptop needed)
 - [ ] **Offline mode** with on-device speech recognition and a local LLM
 - [ ] **Punjabi, Pashto, Sindhi, Saraiki**
-- [ ] **Family helper**: alert a relative when Bolo gets stuck
+- [ ] **Family helper**: alert a relative when Takmeel Assist gets stuck
 - [ ] Community **scam-number reporting**
+
+The full plan is in [docs/FUTURE.md](docs/FUTURE.md), and how it grows from one phone to millions is in [docs/SCALABILITY.md](docs/SCALABILITY.md).
+
+## Privacy and terms
+
+Takmeel Assist only uses the microphone while you hold the button, reads the screen only when you ask (or during an agent task), looks up a contact only to call or message them, and stores nothing in any cloud of ours. It never opens banking apps and always asks before sending or calling. Voice and screenshots are processed by Google Gemini, so read the disclosure first.
+
+- [Privacy Policy](docs/PRIVACY.md): what is accessed, why, where it goes and how long it is kept
+- [Terms and Conditions](docs/TERMS.md): acceptable use, safety limits, no-warranty terms
 
 ## Team
 
@@ -235,4 +244,4 @@ Built in one morning at **HACK DAY · UET Taxila 2026** by [@hafeee44-lab](https
 
 [MIT](LICENSE). Use it, improve it, and help someone's nani use her phone.
 
-<div align="center"><br><sub>Made in Pakistan · <b>Bolo: phone chalao, bas bol ke</b></sub></div>
+<div align="center"><br><sub>Made in Pakistan · <b>Takmeel Assist: phone chalao, bas bol ke</b></sub></div>

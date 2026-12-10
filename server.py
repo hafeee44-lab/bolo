@@ -1,4 +1,4 @@
-"""Bolo server: FastAPI glue between the UI, the brain, the phone and the eyes."""
+"""Takmeel Assist server: FastAPI glue between the UI, the brain, the phone and the eyes."""
 import asyncio
 import base64
 import json
@@ -22,7 +22,7 @@ STATIC = ROOT / "static"
 DATA = ROOT / "data"
 ACTIVITY_FILE = DATA / "activity.json"
 
-app = FastAPI(title="Bolo")
+app = FastAPI(title="Takmeel Assist")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 
@@ -204,7 +204,7 @@ def _dispatch(intent: str, args: dict, r: dict):
 
     if intent == "alarm":
         emit("action", "Alarm laga raha hoon", mode=mode)
-        phone.set_alarm(int(args.get("hour", 7)), int(args.get("minute", 0)), args.get("label") or "Bolo")
+        phone.set_alarm(int(args.get("hour", 7)), int(args.get("minute", 0)), args.get("label") or "Takmeel Assist")
     elif intent == "timer":
         emit("action", "Timer laga raha hoon", mode=mode)
         phone.set_timer(int(args.get("seconds", 60)))

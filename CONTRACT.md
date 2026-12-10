@@ -1,6 +1,6 @@
-# Bolo: shared build contract (READ FIRST, every agent)
+# Takmeel Assist: shared build contract (READ FIRST, every agent)
 
-Bolo = Urdu voice agent that operates an Android phone over ADB, for elderly / non-English users in Pakistan.
+Takmeel Assist = Urdu voice agent that operates an Android phone over ADB, for elderly / non-English users in Pakistan.
 Hackathon, ~90 min left. Several agents build in parallel. **Only edit the files you own.** If you need
 something from another file, code against this contract and mention it in your final report.
 

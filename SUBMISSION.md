@@ -1,7 +1,7 @@
-# Bolo - MLH / Devpost submission (paste-ready)
+# Takmeel Assist - MLH / Devpost submission (paste-ready)
 
 ## Name
-Bolo
+Takmeel Assist
 
 ## Tagline
 Phone chalao, bas bol ke - an Urdu voice agent that operates your phone and protects you from scams.
@@ -10,7 +10,7 @@ Phone chalao, bas bol ke - an Urdu voice agent that operates your phone and prot
 Millions of people in Pakistan, especially elderly parents and people who can't read English, own smartphones but only use them to take calls. Menus are English, typing is hard, and SMS scams (fake prize money, fake bank or wallet alerts, "send your OTP") target exactly these users. We wanted an assistant that doesn't just chat, but actually does the task and warns you when something is fishy.
 
 ## What it does
-You speak Urdu or Roman Urdu to a giant mic orb. Bolo understands in one Gemini call and acts on the phone:
+You speak Urdu or Roman Urdu to a giant mic orb. Takmeel Assist understands in one Gemini call and acts on the phone:
 - Fast intents: alarm, timer, call, WhatsApp with pre-filled Urdu text, SMS, YouTube, open app, battery, volume, brightness.
 - Agent loop for anything else: it sees the screen, picks one action per step, at most 15 steps.
 - Scam Shield: "Ye kya likha hai?" reads any screen or SMS aloud in Urdu and flags fake BISP/Ehsaas prizes, OTP/CNIC requests and fake JazzCash/bank alerts, with advice.
@@ -37,7 +37,7 @@ Phone opens a PWA at localhost:8000 through `adb reverse`. A FastAPI server on t
 Grounding the model with numbered visual marks beats raw coordinates. Safety belongs in the execution layer. Voice UX for elderly users needs huge targets, short Urdu replies and explicit confirmations.
 
 ## What's next
-Native Android app with an AccessibilityService (no laptop), offline Whisper plus a local LLM, Punjabi/Pashto/Sindhi/Saraiki, family-helper alerts when Bolo is stuck, and community scam-number reporting.
+Native Android app with an AccessibilityService (no laptop), offline Whisper plus a local LLM, Punjabi/Pashto/Sindhi/Saraiki, family-helper alerts when Takmeel Assist is stuck, and community scam-number reporting.
 
 ## Built with
 Python, FastAPI, Uvicorn, WebSockets, Gemini API (google-genai), ADB, uiautomator, scrcpy, gTTS, Pillow, HTML/CSS/vanilla JS (PWA), MediaRecorder API.
@@ -47,10 +47,10 @@ Python, FastAPI, Uvicorn, WebSockets, Gemini API (google-genai), ADB, uiautomato
 ## 5 slides
 
 1. **Problem** - Smartphone in hand, locked out by English, complexity and scams. *Speaker: "Meri nani ke paas smartphone hai, lekin woh sirf call utha sakti hain, aur scam SMS se darti hain."*
-2. **Solution** - Bolo: speak in Urdu, the phone does it. *Speaker: "Chatbots talk. Bolo acts."*
+2. **Solution** - Takmeel Assist: speak in Urdu, the phone does it. *Speaker: "Chatbots talk. Takmeel Assist acts."*
 3. **How it works** - Phone PWA, FastAPI, Gemini, ADB, back to the phone; dashboard via WebSocket. *Speaker: "Gemini sees and decides, Python acts, ADB is the cable."*
 4. **Safety + Scam Shield** - Blocked banking apps, Haan confirmation, step limit, scam detection. *Speaker: "It reads a fake BISP SMS and says: yeh scam hai, OTP mat dena."*
-5. **Roadmap** - On-device app, offline mode, regional languages, family helper, scam reporting. *Speaker: "Next: Bolo on every phone, in every language of Pakistan."*
+5. **Roadmap** - On-device app, offline mode, regional languages, family helper, scam reporting. *Speaker: "Next: Takmeel Assist on every phone, in every language of Pakistan."*
 
 ## 2-minute demo script
 
@@ -58,8 +58,8 @@ Python, FastAPI, Uvicorn, WebSockets, Gemini API (google-genai), ADB, uiautomato
 |---|---|---|
 | 0:00 | "Meri nani ke paas smartphone hai, lekin woh sirf call utha sakti hain." | Hook |
 | 0:15 | "Kal subah 6 baje alarm lagao" | Alarm set in about 1 s, Urdu reply spoken |
-| 0:30 | "Ali ko WhatsApp karo ke main late hoon" then "Haan" | Chat opens with text pre-filled, Bolo asks "Bhej doon?", sends after Haan |
+| 0:30 | "Ali ko WhatsApp karo ke main late hoon" then "Haan" | Chat opens with text pre-filled, Takmeel Assist asks "Bhej doon?", sends after Haan |
 | 1:00 | (fake BISP SMS on screen) "Ye kya likha hai?" | Reads in Urdu, flags SCAM, advises not to share OTP/CNIC |
 | 1:25 | "Settings mein Bluetooth ki settings kholo" | Agent path; point at dashboard: marked screenshots, tap target |
 | 1:45 | "JazzCash kholo" | Politely refused, blocked at the ADB layer |
-| 1:55 | "Bolo - phone chalao, bas bol ke." | Close |
+| 1:55 | "Takmeel Assist - phone chalao, bas bol ke." | Close |

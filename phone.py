@@ -1,4 +1,4 @@
-"""Bolo hands: everything that touches the Android phone goes through ADB here."""
+"""Takmeel Assist hands: everything that touches the Android phone goes through ADB here."""
 import glob
 import io
 import os
@@ -9,7 +9,7 @@ import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 
-# Apps Bolo must never open (enforced here, not only in the AI prompt).
+# Apps Takmeel Assist must never open (enforced here, not only in the AI prompt).
 BLOCKED_PACKAGES = {
     "com.techlogix.mobilinkcustomer",  # JazzCash
     "pk.com.telenor.phoenix",          # Easypaisa
@@ -207,8 +207,8 @@ _BOUNDS = re.compile(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]")
 
 
 def ui_elements() -> list[dict]:
-    sh("uiautomator dump /sdcard/bolo_ui.xml", timeout=25)
-    xml = sh("cat /sdcard/bolo_ui.xml")
+    sh("uiautomator dump /sdcard/takmeel_ui.xml", timeout=25)
+    xml = sh("cat /sdcard/takmeel_ui.xml")
     xml = xml[xml.find("<"):] if "<" in xml else ""
     out = []
     try:
@@ -285,8 +285,8 @@ def dial(number: str):
     sh(f"am start -a android.intent.action.DIAL -d tel:{num}")
 
 
-def set_alarm(hour: int, minute: int = 0, label: str = "Bolo"):
-    lab = re.sub(r"[^A-Za-z0-9 ]", "", label or "Bolo").replace(" ", "\\ ") or "Bolo"
+def set_alarm(hour: int, minute: int = 0, label: str = "Takmeel Assist"):
+    lab = re.sub(r"[^A-Za-z0-9 ]", "", label or "Takmeel Assist").replace(" ", "\\ ") or "Takmeel Assist"
     sh("am start -a android.intent.action.SET_ALARM"
        f" --ei android.intent.extra.alarm.HOUR {int(hour)}"
        f" --ei android.intent.extra.alarm.MINUTES {int(minute)}"

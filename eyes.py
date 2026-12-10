@@ -1,4 +1,4 @@
-"""Bolo eyes: screen reading (Scam Shield) and the set-of-marks phone agent loop."""
+"""Takmeel Assist eyes: screen reading (Scam Shield) and the set-of-marks phone agent loop."""
 import json
 import os
 import re
@@ -62,7 +62,7 @@ def _gemini_json(system: str, parts: list) -> dict:
 
 
 # ---------------------------------------------------------------- read_screen
-READ_SYSTEM = """You are Bolo, reading a phone screen aloud for an elderly Pakistani user who cannot read English.
+READ_SYSTEM = """You are Takmeel Assist, reading a phone screen aloud for an elderly Pakistani user who cannot read English.
 Look at the screenshot and return JSON with exactly these keys:
 {"summary_ur": Urdu-script plain summary, at most 35 words, of what the screen/message says (translate any English),
  "summary_roman": the same summary in Roman Urdu,

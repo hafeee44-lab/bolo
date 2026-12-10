@@ -19,6 +19,8 @@ function Find-Tool([string]$name) {
     return $null
 }
 
+Write-Host "Takmeel Assist - phone chalao, bas bol ke" -ForegroundColor White
+
 $adb = Find-Tool "adb"
 if (-not $adb) {
     Write-Host "adb not found. Install with: winget install Genymobile.scrcpy" -ForegroundColor Red
