@@ -20,8 +20,7 @@
   <circle cx="1180" cy="360" r="180" fill="#ffffff" opacity=".04"/>
 
   <!-- sound waves -->
-  <g fill="none" stroke="#F4B942" stroke-linecap="round" opacity=".55">
-    <path d="M1010 200a70 70 0 0 1 0 0" stroke-width="0"/>
+  <g fill="none" stroke="#F4B942" stroke-linecap="round" opacity=".55" transform="translate(90 0)">
     <path d="M985 150q40 50 0 100" stroke-width="10"/>
     <path d="M1025 120q70 80 0 160" stroke-width="10" opacity=".7"/>
     <path d="M1065 90q100 110 0 220" stroke-width="10" opacity=".45"/>
@@ -42,7 +41,7 @@
   <text x="330" y="168" font-family="Poppins, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="96" font-weight="800" fill="#ffffff" letter-spacing="2">Bolo</text>
   <text x="590" y="166" font-family="'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Noto Naskh Arabic', serif" font-size="52" fill="#F4B942">بولو</text>
   <text x="332" y="222" font-family="Poppins, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="600" fill="#E8F5EE">Phone chalao, bas bol ke.</text>
-  <text x="332" y="268" font-family="Poppins, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#CFEBDD">An Urdu voice agent that operates an Android phone for people who can't.</text>
+  <text x="332" y="268" font-family="Poppins, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#CFEBDD">Speak in Urdu. Bolo uses your Android phone for you.</text>
 
   <!-- pills -->
   <g font-family="Poppins, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600">

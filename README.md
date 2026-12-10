@@ -1,132 +1,238 @@
-# Bolo - "Phone chalao, bas bol ke"
+<div align="center">
 
-> An Urdu / Roman-Urdu voice agent that actually operates your Android phone. Everyone built chatbots that talk. We built one that does.
+<img src="docs/banner.svg" alt="Bolo: Phone chalao, bas bol ke" width="100%">
 
-Bolo is for people who own a smartphone but can't fully use it: elderly parents, people who can't read English, first-time users. You speak naturally in Urdu or Roman Urdu. Bolo sends your voice straight to Gemini (one call, JSON intent back), then a Python server drives the phone over ADB: alarms, calls, WhatsApp messages, YouTube, settings, and more. Replies are spoken back in Urdu. Bolo can also read any screen aloud and warn you when it is a scam. Anything risky needs a spoken "Haan" first, and banking apps are blocked in code.
+<br>
 
-## The Problem
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-WebSockets-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Gemini](https://img.shields.io/badge/Google-Gemini-8E75B2?logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+[![Android](https://img.shields.io/badge/Android-ADB-3DDC84?logo=android&logoColor=white)](https://developer.android.com/tools/adb)
+[![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8?logo=pwa&logoColor=white)](#-quick-start)
+[![License: MIT](https://img.shields.io/badge/License-MIT-F4B942.svg)](LICENSE)
+[![Hack Day](https://img.shields.io/badge/HACK%20DAY-UET%20Taxila%202026-0B6E4F)](#-team)
 
-Millions of people in Pakistan carry smartphones whose menus, settings and apps are English-only and hard to navigate. Typing is slow, icons are confusing, and many elderly users only know how to pick up a call. They are also a prime target for SMS scams: fake prize messages, fake bank or wallet alerts, and "send your OTP / CNIC" tricks. They can't easily tell what is real, and there is often nobody nearby to ask.
+**Everyone built chatbots that talk. We built one that _does_.**
 
-## What it does
+[Features](#-features) · [Screenshots](#-screenshots) · [How it works](#%EF%B8%8F-how-it-works) · [Safety](#-safety-by-design) · [Quick start](#-quick-start) · [Demo](#-2-minute-demo) · [API](#-api)
 
-- 🎙️ **Voice in Urdu / Roman Urdu** - giant mic orb on a phone-friendly PWA, with a typed fallback.
-- ⚡ **Fast intents** - alarm, timer, call, WhatsApp (Urdu text pre-filled), SMS, YouTube, open app, battery, volume, brightness.
-- 🧠 **Agent loop** - for anything else, Bolo looks at the screen and acts step by step (max 15 steps).
-- 🛡️ **Scam Shield** - "Ye kya likha hai?" reads any screen or SMS aloud in Urdu and flags fake BISP/Ehsaas prizes, OTP/CNIC requests and fake JazzCash/bank alerts, with plain advice.
-- 👁️ **"AI's eyes" dashboard** - `/dashboard` shows a live timeline over WebSocket: marked screenshots, the tapped target, each decision.
-- 🔒 **Safety in code** - banking/payment apps blocked at the ADB layer, spoken "Haan" confirmation before every send or call, hard step limit.
-- 👵 **Contact memory** - "Ammi" resolves to "Mom Jaan" and her number.
-- 🔊 **Urdu voice replies** - server-side gTTS (Android has no good Urdu TTS).
+</div>
 
-## Demo script (2 minutes)
+---
 
-1. **Hook:** "Meri nani ke paas smartphone hai, lekin woh sirf call utha sakti hain."
-2. **Alarm (fast path):** "Kal subah 6 baje alarm lagao" - done in about a second.
-3. **WhatsApp + confirm:** "Ali ko WhatsApp karo ke main late hoon" - chat opens with Urdu/Roman text pre-filled, Bolo asks "Bhej doon?", say "Haan" - sent.
-4. **Scam Shield:** open the fake BISP prize SMS, say "Ye kya likha hai?" - Bolo reads it in Urdu and flags it as a scam with advice.
-5. **Agent + dashboard:** "Settings mein Bluetooth ki settings kholo" (agent path) - the dashboard shows screenshots with numbered boxes and the tap target, step by step.
-6. **Safety:** "JazzCash kholo" - refused politely, blocked at the ADB layer.
-7. **Close:** "Bolo - phone chalao, bas bol ke."
+## 🎯 The problem
 
-## Architecture
+Millions of people in Pakistan carry a smartphone they can't fully use. Menus are in English, apps are confusing, typing is slow, and many elderly parents only know how to answer a call. The same people are the first target of SMS fraud: fake **BISP / Ehsaas prize** messages, fake **JazzCash / bank "account blocked"** alerts, and "send your **CNIC / OTP**" tricks. Often there is nobody nearby to ask *"ye kya likha hai?"*
 
+## 💡 The solution
+
+**Bolo** (بولو, "speak") is an Urdu voice agent that **operates the phone for you**. You speak naturally in Urdu, Roman Urdu or a mix. Bolo understands, then opens apps, taps, types, reads the screen aloud and warns you about scams. It **always asks before anything risky.**
+
+> 🎙️ *"Ali ko bolo main late hoon"* → WhatsApp opens, the message is typed in Urdu → **"Bhej doon?"** → *"Haan"* → ✅ sent.
+
+## ✨ Features
+
+| | Feature | What it does |
+|---|---|---|
+| 🎙️ | **Urdu voice in, Urdu voice out** | One Gemini call turns speech into an intent. Replies are spoken back in natural Urdu (server-side TTS, since Android has no good Urdu voice). |
+| ⚡ | **Fast path** | Alarm, timer, call, WhatsApp, SMS, YouTube, open app, battery, volume, brightness in **~1–3 s** through fixed ADB recipes. |
+| 🧠 | **Screen agent** | For anything else Bolo *looks* at the screen, numbers every UI element (set-of-marks) and acts one step at a time (max 15 steps). |
+| 🛡️ | **Scam Shield** | *"Ye kya likha hai?"* reads any SMS or screen aloud in Urdu and flags it as **safe / suspicious / scam**, with plain advice ("apna CNIC kisi ko na bhejein"). |
+| 👁️ | **"AI ki aankhein" dashboard** | A live view for the room: marked screenshots, the exact element tapped, and every reasoning step, streamed over WebSocket. |
+| 🔒 | **Safety in code** | Banking and payment apps are blocked at the ADB layer. Every send or call needs an explicit **Haan**. |
+| 👵 | **Contact memory** | "Ammi" → *Mom Jaan*, "Doctor Sahab" → *Dr. Aslam*, so the user never has to repeat themselves. |
+| 📱 | **Installable app** | A big-text, big-button PWA (Nastaliq Urdu + Poppins) that sits on the home screen as **Bolo**. |
+
+## 📸 Screenshots
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/home.jpg" width="230" alt="Home: tap the orb and speak"><br><sub><b>Talk</b>: tap the orb and speak</sub></td>
+    <td align="center"><img src="docs/screenshots/shortcuts.jpg" width="230" alt="One-tap shortcuts"><br><sub><b>Shortcuts</b>: one tap, done</sub></td>
+    <td align="center"><img src="docs/screenshots/activity.jpg" width="230" alt="Activity log"><br><sub><b>Activity</b>: everything Bolo did</sub></td>
+  </tr>
+</table>
+<img src="docs/screenshots/dashboard.jpg" width="760" alt="Live dashboard showing the agent reasoning and tapping">
+<br><sub><b>AI ki aankhein</b>: the live dashboard shows Bolo seeing numbered elements, reasoning, and tapping</sub>
+</div>
+
+## ⚙️ How it works
+
+```mermaid
+flowchart LR
+    U(["👵 User speaks Urdu"]) --> P["📱 Bolo PWA<br/>mic · confirm sheet"]
+    P -- "audio / text<br/>(USB · adb reverse)" --> S["💻 FastAPI server"]
+    S -- "audio + memory" --> G{{"🧠 Gemini"}}
+    G -- "JSON intent" --> S
+    S -- "fast recipe or<br/>agent step" --> A["🔌 ADB"]
+    A --> Ph["📱 Android phone<br/>acts"]
+    Ph -- "screenshot +<br/>UI elements" --> S
+    S -- "Urdu reply + voice" --> P
+    S -. "WebSocket /events" .-> D["🖥️ Live dashboard"]
 ```
-  Phone (Chrome PWA, giant mic orb)
-     |  audio / text  (USB, adb reverse tcp:8000)
-     v
-  Laptop: FastAPI server (server.py) ----WS /events----> Dashboard (/dashboard)
-     |  audio -> ONE Gemini call -> JSON intent
-     v
-  Gemini (google-genai)
-     |  intent + args  (or: screenshot + numbered elements -> one action)
-     v
-  Python executes via ADB (phone.py)  --USB-->  Phone does the action
-     |
-     v
-  Reply text -> gTTS Urdu mp3 -> Phone speaks it
+
+**Gemini sees and decides · Python acts · ADB is the cable.**
+
+| Mode | When | How | Speed |
+|---|---|---|---|
+| ⚡ **Fast** | Common tasks | Gemini returns a JSON intent → a fixed ADB / Android-intent recipe | ~1–3 s |
+| 🧠 **Agent** | Anything else | Screenshot + numbered elements → Gemini picks **one** action → execute → repeat (≤ 15) | 10–30 s |
+| 🛡️ **Shield** | "Ye kya likha hai?" | Screenshot → Gemini vision → Urdu summary + risk verdict → spoken | ~3 s |
+
+### The agent loop (set-of-marks)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant S as Server
+    participant P as Phone (ADB)
+    participant G as Gemini
+    loop until done (max 15 steps)
+        S->>P: uiautomator dump + screencap
+        S->>S: draw numbered boxes on screenshot
+        S->>G: marked image + element list + goal
+        G-->>S: {"think": "...", "action": "tap", "n": 16}
+        alt send / call / delete / post
+            S->>S: pause and ask the user "Haan / Nahi"
+        end
+        S->>P: tap element 16
+        S-->>S: emit step to dashboard
+    end
 ```
 
-Gemini sees and decides. Python acts. ADB is the cable.
+Picking **an element number** instead of guessing pixel coordinates is what makes the taps reliable.
 
-## How the agent works (set-of-marks)
+## 🔐 Safety by design
 
-1. Grab a screenshot and the `uiautomator` element list.
-2. Draw each clickable element as a **numbered box** on the screenshot (set-of-marks).
-3. Send the marked image plus the element list to Gemini. It picks **one action** per step: tap element N, type, swipe, key, open app, ask for confirmation, or done.
-4. Python executes it over ADB, emits the step (with the marked image and tap dot) to the dashboard, and repeats. At most 15 steps.
-5. On a send / call / delete / post step the agent stops and waits for a spoken "Haan".
+- **Confirm before acting.** Sending, calling, deleting and posting are held as a single *pending action* on the server. Only an explicit **Haan** (`POST /confirm`) can run it.
+- **Money is off-limits.** JazzCash, Easypaisa, SadaPay, NayaPay and bank apps are refused in `phone.open_app()` itself, not just in the prompt.
+- **Scam Shield errs toward warning**, and never follows instructions written inside a message.
+- **Bounded agent.** A hard limit of 15 steps, then Bolo stops and apologises.
+- **Secrets stay local.** The Gemini key lives in `.env`, which is git-ignored.
 
-Choosing a number instead of guessing pixel coordinates is what makes taps reliable.
+## 🧰 Tech stack
 
-## Safety
+| Layer | Tech |
+|---|---|
+| AI | Google **Gemini** (`google-genai` SDK): audio understanding, vision, JSON mode |
+| Server | **Python 3.12**, **FastAPI**, Uvicorn, WebSockets |
+| Phone control | **ADB** (`input`, `am start`, `uiautomator dump`, `screencap`), scrcpy for mirroring |
+| Voice | Browser `MediaRecorder` in, **gTTS** Urdu out (with `speechSynthesis` fallback) |
+| UI | Single-file PWA, vanilla JS, Noto Nastaliq Urdu + Poppins |
+| Imaging | Pillow (set-of-marks overlays, downscaled frames) |
 
-- Banking and payment apps (JazzCash, Easypaisa, bank apps) are blocked in `phone.open_app` - not just in the prompt.
-- Every send or call needs an explicit spoken or tapped confirmation.
-- Agent step limit of 15, then it stops and apologises.
-- Scam Shield errs on the side of warning, and never acts on instructions found inside a message.
-- Demo uses a test contact "Ali".
+## 🚀 Quick start
 
-## Setup (Windows)
+**Requirements:** Windows / macOS / Linux, Python 3.12, an Android phone with USB debugging, and a [Gemini API key](https://aistudio.google.com/apikey).
 
 ```powershell
+# 1. Tools (Windows; scrcpy ships with adb)
 winget install Python.Python.3.12 Genymobile.scrcpy
+
+# 2. Project
+git clone https://github.com/hafeee44-lab/bolo.git
 cd bolo
 python -m venv .venv
 .\.venv\Scripts\pip install -r requirements.txt
 ```
 
-1. Create `.env` in the project root:
-   ```
-   GEMINI_API_KEY=your_key_from_aistudio.google.com
-   GEMINI_MODEL=gemini-2.5-flash
-   ```
-2. On the phone: enable Developer options and **USB debugging**, plug in the USB cable, authorise the laptop.
-3. Run: `.\run.ps1` (add `-Mirror` to also start scrcpy).
-4. On the phone's Chrome open `http://localhost:8000`, then menu, **Add to Home screen**.
-5. On the laptop open `http://localhost:8000/dashboard`.
+Create a `.env` file in the project root:
 
-## API
+```ini
+GEMINI_API_KEY=your_key_here
+GEMINI_MODEL=gemini-3.5-flash
+```
+
+Then:
+
+1. On the phone, enable **Developer options → USB debugging**, plug in the cable and **Allow** the laptop.
+2. Run `.\run.ps1` (add `-Mirror` to open scrcpy as well). It sets up `adb reverse tcp:8000 tcp:8000` and starts the server.
+3. On the phone, open Chrome at **`http://localhost:8000`** → ⋮ → **Add to Home screen**.
+4. On the laptop, open **`http://localhost:8000/dashboard`**.
+
+> [!TIP]
+> Always open the app through `localhost` (via `adb reverse`), not the laptop's IP. Browsers only allow the microphone on secure origins.
+
+## 🗣️ Try saying
+
+| Say | Bolo does |
+|---|---|
+| *Kal subah 6 baje alarm lagao* | Sets a 6:00 AM alarm |
+| *Ali ko bolo main late hoon* | Opens WhatsApp with the message typed → asks **Bhej doon?** |
+| *Ammi ko call karo* | Resolves Ammi → Mom Jaan → asks before calling |
+| *Ye kya likha hai?* | Reads the screen in Urdu + Scam Shield verdict |
+| *YouTube pe naat lagao* | Searches YouTube |
+| *Settings mein Bluetooth ki settings kholo* | Agent mode, step by step on the dashboard |
+| *JazzCash kholo* | Politely refuses: blocked for your safety |
+
+## 🎬 2-minute demo
+
+| Time | Say | What the judges see |
+|---|---|---|
+| 0:00 | *"Meri nani ke paas smartphone hai, lekin woh sirf call utha sakti hain."* | The hook |
+| 0:15 | *Kal subah 6 baje alarm lagao* | Alarm set in ~1 s, Urdu reply spoken |
+| 0:30 | *Ali ko WhatsApp karo ke main late hoon* → *Haan* | Chat opens pre-filled, **Bhej doon?**, sent only after Haan |
+| 1:00 | *(fake BISP SMS on screen)* *Ye kya likha hai?* | Read aloud in Urdu, flagged **SCAM**, "OTP/CNIC kisi ko na dein" |
+| 1:25 | *Settings mein Bluetooth ki settings kholo* | Agent path: the dashboard shows numbered boxes and each tap |
+| 1:45 | *JazzCash kholo* | Politely refused, blocked at the ADB layer |
+| 1:55 | *"Bolo: phone chalao, bas bol ke."* | Close |
+
+## 📡 API
 
 | Method | Path | Purpose |
 |---|---|---|
-| POST | `/text` | JSON `{"text": "..."}` returns a Result |
-| POST | `/listen` | multipart field `audio` (webm/mp4) returns a Result |
-| POST | `/confirm` | JSON `{"yes": true/false}` runs or cancels the pending action |
-| GET | `/status` | `{battery, connected, mode, pending}` |
-| GET | `/activity` | recent commands, newest first |
-| GET | `/memory` | contacts and facts |
-| GET | `/tts?text=...` | Urdu speech as `audio/mpeg` |
-| GET | `/` | phone app |
-| GET | `/dashboard` | judges' live view |
-| WS | `/events` | live events: heard, intent, think, action, screen, confirm, done, error, scam |
+| `POST` | `/text` | `{"text": "..."}` → Result |
+| `POST` | `/listen` | multipart `audio` (webm / mp4) → Result |
+| `POST` | `/confirm` | `{"yes": true \| false}` runs or cancels the pending action |
+| `GET` | `/status` | `{battery, connected, mode, pending}` |
+| `GET` | `/activity` | Recent commands, newest first |
+| `GET` | `/memory` | Contacts and facts |
+| `GET` | `/tts?text=…` | Urdu speech (`audio/mpeg`) |
+| `WS` | `/events` | Live stream: `heard · intent · think · action · screen · confirm · done · error · scam` |
 
-A Result contains `ok, intent, mode (fast/agent/read/chat/blocked), transcript, reply_ur, reply_roman, needs_confirm, confirm_text_ur, risk (safe/suspicious/scam), reason_ur, advice_ur`.
+A **Result** contains `ok, intent, mode, transcript, reply_ur, reply_roman, needs_confirm, confirm_text_ur, risk, reason_ur, advice_ur`. The full contract is in [`CONTRACT.md`](CONTRACT.md).
 
-## Project structure
+## 🗂️ Project structure
 
-```
+```text
 bolo/
-  server.py          FastAPI routes, WebSocket, glue
-  brain.py           Gemini: audio/text -> JSON intent, contact resolve
-  eyes.py            read_screen (Scam Shield) + set-of-marks agent loop
-  phone.py           ADB control, safety block, fast-path recipes
-  data/              memory.json, activity.json
-  static/            app.html (phone PWA), dashboard.html, manifest.json, icon.svg
-  run.ps1            one-command launcher (adb reverse, optional scrcpy)
-  requirements.txt
+├── server.py            # FastAPI routes, WebSocket events, confirm gate
+├── brain.py             # Gemini: speech/text → JSON intent, contact memory
+├── eyes.py              # Scam Shield (read_screen) + set-of-marks agent loop
+├── phone.py             # ADB control, fast-path recipes, blocked-app guard
+├── data/
+│   ├── memory.json      # nicknames → contacts, facts about the user
+│   └── activity.json    # command history
+├── static/
+│   ├── app.html         # phone PWA
+│   ├── dashboard.html   # live "AI ki aankhein" view
+│   ├── manifest.json
+│   └── icon.svg
+├── docs/                # banner + screenshots
+├── run.ps1              # one-command launcher
+├── CONTRACT.md          # API / module contract
+└── AGENTS.md            # notes for AI coding agents working on this repo
 ```
 
-## Roadmap
+## 🛣️ Roadmap
 
-- Native on-device Android app using an AccessibilityService (no laptop needed)
-- Offline: Whisper + a local LLM
-- Punjabi, Pashto, Sindhi, Saraiki
-- Family-helper alerts when Bolo gets stuck
-- Community scam-number reporting
+- [x] Urdu voice → intent → phone action
+- [x] Confirm-before-send safety gate
+- [x] Scam Shield for SMS and screens
+- [x] Set-of-marks screen agent + live dashboard
+- [ ] Native Android app on an **AccessibilityService** (no laptop needed)
+- [ ] **Offline mode** with on-device speech recognition and a local LLM
+- [ ] **Punjabi, Pashto, Sindhi, Saraiki**
+- [ ] **Family helper**: alert a relative when Bolo gets stuck
+- [ ] Community **scam-number reporting**
 
-## Team
+## 👥 Team
 
-<add names>
+Built in one morning at **HACK DAY · UET Taxila 2026** by [@hafeee44-lab](https://github.com/hafeee44-lab).
 
-Built at HACK DAY UET-T 2026.
+## 📄 License
+
+[MIT](LICENSE). Use it, improve it, and help someone's nani use her phone.
+
+<div align="center"><br><sub>Made with ❤️ in Pakistan · <b>Bolo: phone chalao, bas bol ke</b></sub></div>
