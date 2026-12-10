@@ -1,5 +1,9 @@
 # Takmeel Assist - MLH / Devpost submission (paste-ready)
 
+**Live demo (click this): https://hafeee44-lab.github.io/bolo/**
+
+Dashboard: https://hafeee44-lab.github.io/bolo/dashboard.html
+
 ## Name
 Takmeel Assist
 

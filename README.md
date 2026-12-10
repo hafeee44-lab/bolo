@@ -1,5 +1,15 @@
 <div align="center">
 
+# [▶ Try the live demo](https://hafeee44-lab.github.io/bolo/)
+
+### https://hafeee44-lab.github.io/bolo/
+
+<a href="https://hafeee44-lab.github.io/bolo/"><img alt="Try the live demo" src="https://img.shields.io/badge/TRY%20THE%20LIVE%20DEMO-click%20here-111111?style=for-the-badge&labelColor=000000"></a>
+
+Opens in the browser. No phone and no install. [Dashboard](https://hafeee44-lab.github.io/bolo/dashboard.html)
+
+<br>
+
 <img src="docs/banner.svg" alt="Takmeel Assist: Phone chalao, bas bol ke" width="100%">
 
 <br>
@@ -14,7 +24,7 @@
 
 **Everyone built chatbots that talk. We built one that _does_.**
 
-[Features](#features) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Safety](#safety-by-design) · [Quick start](#quick-start) · [Demo](#2-minute-demo) · [API](#api) · [Privacy](docs/PRIVACY.md) · [Terms](docs/TERMS.md)
+**[Live demo](https://hafeee44-lab.github.io/bolo/)** · [Features](#features) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Safety](#safety-by-design) · [Quick start](#quick-start) · [Demo](#2-minute-demo) · [API](#api) · [Privacy](docs/PRIVACY.md) · [Terms](docs/TERMS.md)
 
 </div>
 
