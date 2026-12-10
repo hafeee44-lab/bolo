@@ -24,6 +24,16 @@ ACTIVITY_FILE = DATA / "activity.json"
 
 app = FastAPI(title="Bolo")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+
+@app.middleware("http")
+async def _no_cache(request, call_next):
+    """The installed phone app must always get the latest UI (no stale cached HTML/JS)."""
+    resp = await call_next(request)
+    p = request.url.path
+    if p in ("/", "/dashboard", "/manifest.json") or p.startswith("/static/"):
+        resp.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+    return resp
 if STATIC.exists():
     app.mount("/static", StaticFiles(directory=str(STATIC)), name="static")
 
