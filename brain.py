@@ -171,7 +171,7 @@ def quick_rules(text: str):
             hour += 12
         label = "Bolo"
         return _r(text, "alarm", {"hour": hour, "minute": minute, "label": label},
-                  f"جی، {hour % 12 or 12}:{minute:02d} بجے کا الارم لگا دیا ✓", f"Ji, {hour % 12 or 12}:{minute:02d} baje ka alarm laga diya")
+                  f"جی، {hour % 12 or 12}:{minute:02d} بجے کا الارم لگا دیا", f"Ji, {hour % 12 or 12}:{minute:02d} baje ka alarm laga diya")
     m = re.search(r"^\s*(.+?) ko (?:whatsapp|whats app|message|msg|bolo|batao|kaho|likho)(?: karo| kar do| kardo)?(?: ke| k| ki| kay| that)? (.+?)\s*$", t)
     if m and len(m.group(2).split()) >= 1:
         who, msg = m.group(1).strip(), m.group(2).strip()
@@ -187,10 +187,10 @@ def quick_rules(text: str):
         return _r(text, "youtube", {"query": q}, "جی، یوٹیوب پر چلا رہا ہوں", "Ji, YouTube par chala raha hoon")
     if re.search(r"brightness|roshni|roshani", t):
         level = 15 if re.search(r"kam|low|dim", t) else 90
-        return _r(text, "brightness", {"level": level}, "جی، روشنی ٹھیک کر دی ✓", "Ji, roshni theek kar di")
+        return _r(text, "brightness", {"level": level}, "جی، روشنی ٹھیک کر دی", "Ji, roshni theek kar di")
     if re.search(r"awaz|awaaz|volume|aawaz", t):
         d = "down" if re.search(r"kam|low|dheemi|dhimi", t) else "up"
-        return _r(text, "volume", {"direction": d}, "جی، آواز ٹھیک کر دی ✓", "Ji, awaz theek kar di")
+        return _r(text, "volume", {"direction": d}, "جی، آواز ٹھیک کر دی", "Ji, awaz theek kar di")
     m = re.search(r"\b(whatsapp|youtube|settings|setting|camera|chrome|maps|gallery|photos|clock|calculator|contacts|facebook)\b.*\b(kholo|khol do|open|chalao)\b", t)
     if m:
         app = m.group(1).replace("setting", "settings").replace("settingss", "settings")

@@ -283,7 +283,7 @@ def post_confirm(body: dict):
     if not body.get("yes"):
         emit("done", "Theek hai, nahi bheja")
         return make_result(reply_ur="ٹھیک ہے، نہیں بھیجا", reply_roman="Theek hai, nahi bheja")
-    r = make_result(mode="fast", reply_ur="ہو گیا ✓", reply_roman="Ho gaya")
+    r = make_result(mode="fast", reply_ur="ہو گیا", reply_roman="Ho gaya")
     try:
         out = fn()
         if isinstance(out, str) and out.strip():

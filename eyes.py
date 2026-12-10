@@ -309,7 +309,7 @@ def run_agent(goal: str, emit, max_steps: int = 15) -> dict:
                 time.sleep(1.5)
 
             elif action == "done":
-                summary = act.get("summary_ur") or "ہو گیا ✓"
+                summary = act.get("summary_ur") or "ہو گیا"
                 _emit(emit, "done", act.get("thought_roman") or act.get("thought") or "Kaam mukammal", step=n)
                 return {"ok": True, "summary_ur": summary, "steps": n,
                         "needs_confirm": False, "confirm_text_ur": None, "on_yes": None}
@@ -334,7 +334,7 @@ def _make_on_yes(emit, x, y, n):
         time.sleep(1)
         _emit(emit, "action", "Confirmed tap", step=n)
         _emit(emit, "done", "Ho gaya", step=n)
-        return "ہو گیا ✓"
+        return "ہو گیا"
     return on_yes
 
 

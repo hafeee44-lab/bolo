@@ -38,7 +38,7 @@ Every command returns a **Result**:
 ```json
 {"ok": true, "intent": "alarm", "mode": "fast|agent|read|chat|blocked",
  "transcript": "kal subah 6 baje alarm lagao",
- "reply_ur": "صبح 6 بجے کا الارم لگا دیا ✓", "reply_roman": "Subah 6 baje ka alarm laga diya",
+ "reply_ur": "صبح 6 بجے کا الارم لگا دیا", "reply_roman": "Subah 6 baje ka alarm laga diya",
  "needs_confirm": false, "confirm_text_ur": null,
  "risk": null, "reason_ur": null, "advice_ur": null}
 ```
