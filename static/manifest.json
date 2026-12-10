@@ -1,12 +1,12 @@
 {
-  "name": "Bolo",
-  "short_name": "Bolo",
-  "description": "Phone chalao, bas bol ke",
+  "name": "Takmeel Assist",
+  "short_name": "Takmeel",
+  "description": "Phone chalao, bas bol ke. Urdu voice assistant.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#E8F5EE",
-  "theme_color": "#0B6E4F",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {"src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
   ]
