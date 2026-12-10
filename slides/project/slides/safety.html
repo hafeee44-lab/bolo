@@ -2,15 +2,20 @@
 <p class="eyebrow">Safety and privacy</p>
 <h2 class="in">Safety is enforced in the code, not in the prompt.</h2>
 <div class="spacer"></div>
-<table class="rule in d1">
-<tr><td class="k">Asks first</td><td>Send, call, delete and post wait as one pending action. Only a spoken “Haan” runs it.</td></tr>
-<tr><td class="k">Money is off-limits</td><td>10 banking and wallet apps are refused in the phone layer: JazzCash, Easypaisa, banks.</td></tr>
-<tr><td class="k">Bounded agent</td><td>Every screen task is capped at 8 steps, then it stops and apologises.</td></tr>
-<tr><td class="k">Nothing kept</td><td>Voice and screenshots are never saved to disk. No account, no cloud database.</td></tr>
-<tr><td class="k">Minimal sharing</td><td>Contacts are looked up on the phone. Phone numbers are never sent to Gemini.</td></tr>
-<tr><td class="k">Local link</td><td>Phone and laptop talk over USB, not Wi-Fi. The API key stays in a git-ignored file.</td></tr>
+<div style="display:flex; gap:64px; align-items:flex-end">
+<table class="rule in d1" style="flex:1">
+<tr><td class="k" style="width:280px">Asks first</td><td>Send and call wait for a spoken “Haan”.</td></tr>
+<tr><td class="k" style="width:280px">No money apps</td><td>10 banking and wallet apps blocked in code.</td></tr>
+<tr><td class="k" style="width:280px">Bounded agent</td><td>Every screen task stops after 8 steps.</td></tr>
+<tr><td class="k" style="width:280px">Nothing kept</td><td>Voice and screenshots never saved to disk.</td></tr>
+<tr><td class="k" style="width:280px">Minimal sharing</td><td>Phone numbers are never sent to Gemini.</td></tr>
+<tr><td class="k" style="width:280px">Local link</td><td>USB, not Wi-Fi. The API key is never committed.</td></tr>
 </table>
-<div class="spacer"></div>
-<div class="foot"><p>Takmeel Assist</p><p>07</p></div>
-<aside>The confirm gate lives on the server: only POST /confirm with yes true can run the pending action. Banking packages are blocked inside phone.open_app itself, so no prompt can route around it. The privacy policy and terms are in the repo under docs. Prototype note: it uses the free Gemini tier, so users are told not to use it on screens they would not share with Google; production would use the paid tier and move speech on-device.</aside>
+<div class="in d2" style="display:flex; gap:32px">
+<img class="phone" src="/_blob/e9057aed835a8743a8dfadb3cbf4141c" alt="Onboarding consent screen listing each permission and why: microphone required, contacts read only, apps and screen on request, photos on request, bank apps always blocked." style="width:225px; height:500px">
+<img class="phone" src="/_blob/ac28a4611961a00b417bdbd917cfcf4a" alt="The app refusing ‘JazzCash kholo’ with an Urdu apology and a red tag ‘Hifazat ke liye band’." style="width:225px; height:500px">
+</div>
+</div>
+<div class="foot"><p>Takmeel Assist</p><p>08</p></div>
+<aside>Left phone: the first-run consent screen, every permission with its reason. Right phone: “JazzCash kholo” refused. The confirm gate lives on the server: only POST /confirm with yes true can run the pending action. Banking packages are blocked inside phone.open_app itself. Prototype note: it uses the free Gemini tier, so users are told not to use it on screens they would not share with Google.</aside>
 </section>

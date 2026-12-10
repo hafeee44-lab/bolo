@@ -162,6 +162,11 @@ table.rule tr:first-child td { border-top: 2px solid var(--ink); }
 .d4 { animation-delay: 460ms; }
 .d5 { animation-delay: 580ms; }
 
+/* Screenshots */
+.phone { border: 10px solid #18181B; border-radius: 40px; object-fit: cover; object-position: top; background: #FFFFFF; }
+.shot { border: 1px solid var(--line); border-radius: 16px; object-fit: contain; background: #FFFFFF; }
+.caption { font-size: 24px; color: var(--muted); line-height: 1.4; }
+
 @page { size: 1920px 1080px; margin: 0; }
 html, body { margin: 0; padding: 0; background: #E4E4E7; }
 section {
@@ -225,25 +230,20 @@ body.present section.on { display: flex; }
 <p class="eyebrow">The solution</p>
 <h2 class="in">Say it in Urdu. The phone does it, and asks before anything risky.</h2>
 <div class="spacer"></div>
-<p class="small in d1" style="margin-bottom:16px">The user says</p>
-<p class="in d1" style="font-size:56px; font-weight:600; color:#18181B; letter-spacing:-0.02em">“Ali ko bolo main late hoon”</p>
-<div class="spacer"></div>
-<div class="cols">
-<div class="col in d2">
-<p class="num">1 · Understand</p>
-<p>One Gemini call turns the voice note into an intent: WhatsApp, contact Ali, message.</p>
+<div style="display:flex; gap:64px; align-items:flex-end">
+<div style="flex:1; display:flex; flex-direction:column">
+<p class="small in d1" style="margin-bottom:8px">The user says</p>
+<p class="in d1" style="font-size:56px; font-weight:600; color:#18181B; letter-spacing:-0.02em; margin-bottom:40px">“Ali ko bolo main late hoon”</p>
+<div class="tl">
+<div class="tl-row in d2"><p class="tl-time" style="width:200px">Understand</p><p class="tl-see">One Gemini call: WhatsApp, contact Ali, message.</p></div>
+<div class="tl-row in d3"><p class="tl-time" style="width:200px">Act</p><p class="tl-see">WhatsApp opens with the Urdu message typed.</p></div>
+<div class="tl-row in d4"><p class="tl-time" style="width:200px">Ask</p><p class="tl-see">It speaks back <b style="color:#18181B">“Bhej doon?”</b> Nothing sent yet.</p></div>
+<div class="tl-row in d5"><p class="tl-time" style="width:200px">Confirm</p><p class="tl-see">Only after <b style="color:#18181B">“Haan”</b> is it sent.</p></div>
 </div>
-<div class="col in d3">
-<p class="num">2 · Act</p>
-<p>WhatsApp opens on the phone with the Urdu message already typed.</p>
 </div>
-<div class="col in d4">
-<p class="num">3 · Ask</p>
-<p>It speaks back: <b style="color:#18181B">“Bhej doon?”</b> Nothing is sent yet.</p>
-</div>
-<div class="col in d5">
-<p class="num">4 · Confirm</p>
-<p>Only after <b style="color:#18181B">“Haan”</b> is the message sent.</p>
+<div class="in d2" style="display:flex; gap:32px">
+<img class="phone" src="img/app-home.jpg" alt="Takmeel Assist home screen: a large charcoal microphone button with Urdu text ‘Tap and speak’ and three suggested commands." style="width:225px; height:500px">
+<img class="phone" src="img/app-confirm.jpg" alt="Confirm sheet asking in Urdu ‘Should I send this message to Ali?’ with a Haan button and a red Nahi button." style="width:225px; height:500px">
 </div>
 </div>
 <div class="foot"><p>Takmeel Assist</p><p>03</p></div>
@@ -298,6 +298,22 @@ body.present section.on { display: flex; }
 <div class="foot"><p>Takmeel Assist</p><p>04</p></div>
 
 </section>
+<section id="eyes" class="alt" data-transition="fade">
+<p class="eyebrow">Live dashboard · AI ki aankhein</p>
+<h2 class="in">The room sees what the AI sees, one step at a time.</h2>
+<div class="spacer"></div>
+<div style="display:flex; gap:64px; align-items:flex-start">
+<img class="shot in d1" src="img/dashboard.jpg" alt="Live dashboard: a phone frame with numbered boxes on each screen element, and a timeline of the agent’s thoughts, taps and screens with timings." style="width:1040px; height:585px">
+<div style="flex:1; display:flex; flex-direction:column; gap:32px">
+<div class="in d2" style="border-top:2px solid #18181B; padding-top:24px"><h3>Numbered marks</h3><p>Every tappable element gets a number. Gemini picks a number, not a pixel.</p></div>
+<div class="in d3" style="border-top:1px solid #E4E4E7; padding-top:24px"><h3>Every step streamed</h3><p>Thought, action and screen arrive over WebSocket with timings.</p></div>
+<div class="in d4" style="border-top:1px solid #E4E4E7; padding-top:24px"><p class="caption">Shown in demo mode with drawn sample screens.</p></div>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="foot"><p>Takmeel Assist</p><p>05</p></div>
+
+</section>
 <section id="demo" data-transition="fade">
 <p class="eyebrow">Live demo · 2 minutes</p>
 <h2 class="in">Five commands, spoken in Urdu, on a real phone.</h2>
@@ -310,51 +326,50 @@ body.present section.on { display: flex; }
 <div class="tl-row in d5"><p class="tl-time">1:45</p><p class="tl-say">“JazzCash kholo”</p><p class="tl-see">Politely refused: banking apps are blocked in code</p></div>
 </div>
 <div class="spacer"></div>
-<div class="foot"><p>Takmeel Assist</p><p>05</p></div>
+<div class="foot"><p>Takmeel Assist</p><p>06</p></div>
 
 </section>
 <section id="shield" class="alt" data-transition="fade">
 <p class="eyebrow">Scam Shield</p>
 <h2 class="in">“Ye kya likha hai?” turns a scary English SMS into plain Urdu advice.</h2>
 <div class="spacer"></div>
-<div style="display:flex; gap:64px; align-items:stretch">
-<div class="box in d1" style="flex:1; display:flex; flex-direction:column; gap:24px">
+<div style="display:flex; gap:64px; align-items:flex-end">
+<div style="flex:1; display:flex; flex-direction:column; gap:40px">
+<div class="box in d1" style="display:flex; flex-direction:column; gap:20px">
 <p class="small" style="text-transform:uppercase; letter-spacing:0.08em; font-weight:600">On screen · example SMS</p>
 <p style="font-size:32px; line-height:1.45; color:#18181B">Congratulations! You won Rs 50,000 from BISP. Send your CNIC to 0345-XXXXXXX to claim.</p>
-<div class="spacer"></div>
 <p class="small">From an unknown number</p>
 </div>
-<div class="in d2" style="flex:1.25; display:flex; flex-direction:column; gap:28px">
-<div style="display:flex; align-items:center; gap:24px"><p class="tag solid">SCAM</p><p class="urdu" style="font-size:36px; color:#18181B; line-height:1.6">خبردار! یہ دھوکہ ہے</p></div>
-<div style="border-top:1px solid #E4E4E7; padding-top:24px">
-<h3>Why</h3>
-<p>BISP never gives prizes by SMS. It asks for a CNIC number. It comes from an unknown number.</p>
+<table class="rule in d2">
+<tr><td class="k" style="width:220px">Reads</td><td>Screenshot → Gemini vision → Urdu summary, in about 3 s</td></tr>
+<tr><td class="k" style="width:220px">Rates</td><td>Safe, suspicious or scam, with the reason and what to do</td></tr>
+<tr><td class="k" style="width:220px">Refuses</td><td>Never follows links or instructions inside a message</td></tr>
+</table>
 </div>
-<div style="border-top:1px solid #E4E4E7; padding-top:24px">
-<h3>What to do</h3>
-<p>Don’t reply. Never send a CNIC or OTP. Show it to someone at home.</p>
+<img class="phone in d3" src="img/app-shield.jpg" alt="Scam Shield result in the app: red banner ‘Khabardar! Ye dhoka hai’ marked SCAM, an Urdu summary of the message, why it is a scam, and what to do." style="width:252px; height:560px">
 </div>
-</div>
-</div>
-<div class="spacer"></div>
-<p class="small in d3">Screenshot → Gemini vision → Urdu summary and a verdict of safe, suspicious or scam, spoken in about 3 s. It errs toward warning and never follows instructions written inside a message.</p>
-<div class="foot"><p>Takmeel Assist</p><p>06</p></div>
+<div class="foot"><p>Takmeel Assist</p><p>07</p></div>
 
 </section>
 <section id="safety" data-transition="fade">
 <p class="eyebrow">Safety and privacy</p>
 <h2 class="in">Safety is enforced in the code, not in the prompt.</h2>
 <div class="spacer"></div>
-<table class="rule in d1">
-<tr><td class="k">Asks first</td><td>Send, call, delete and post wait as one pending action. Only a spoken “Haan” runs it.</td></tr>
-<tr><td class="k">Money is off-limits</td><td>10 banking and wallet apps are refused in the phone layer: JazzCash, Easypaisa, banks.</td></tr>
-<tr><td class="k">Bounded agent</td><td>Every screen task is capped at 8 steps, then it stops and apologises.</td></tr>
-<tr><td class="k">Nothing kept</td><td>Voice and screenshots are never saved to disk. No account, no cloud database.</td></tr>
-<tr><td class="k">Minimal sharing</td><td>Contacts are looked up on the phone. Phone numbers are never sent to Gemini.</td></tr>
-<tr><td class="k">Local link</td><td>Phone and laptop talk over USB, not Wi-Fi. The API key stays in a git-ignored file.</td></tr>
+<div style="display:flex; gap:64px; align-items:flex-end">
+<table class="rule in d1" style="flex:1">
+<tr><td class="k" style="width:280px">Asks first</td><td>Send and call wait for a spoken “Haan”.</td></tr>
+<tr><td class="k" style="width:280px">No money apps</td><td>10 banking and wallet apps blocked in code.</td></tr>
+<tr><td class="k" style="width:280px">Bounded agent</td><td>Every screen task stops after 8 steps.</td></tr>
+<tr><td class="k" style="width:280px">Nothing kept</td><td>Voice and screenshots never saved to disk.</td></tr>
+<tr><td class="k" style="width:280px">Minimal sharing</td><td>Phone numbers are never sent to Gemini.</td></tr>
+<tr><td class="k" style="width:280px">Local link</td><td>USB, not Wi-Fi. The API key is never committed.</td></tr>
 </table>
-<div class="spacer"></div>
-<div class="foot"><p>Takmeel Assist</p><p>07</p></div>
+<div class="in d2" style="display:flex; gap:32px">
+<img class="phone" src="img/app-permissions.jpg" alt="Onboarding consent screen listing each permission and why: microphone required, contacts read only, apps and screen on request, photos on request, bank apps always blocked." style="width:225px; height:500px">
+<img class="phone" src="img/app-blocked.jpg" alt="The app refusing ‘JazzCash kholo’ with an Urdu apology and a red tag ‘Hifazat ke liye band’." style="width:225px; height:500px">
+</div>
+</div>
+<div class="foot"><p>Takmeel Assist</p><p>08</p></div>
 
 </section>
 <section id="stack" class="alt" data-transition="fade">
@@ -370,7 +385,7 @@ body.present section.on { display: flex; }
 <tr><td class="k">Imaging</td><td>Pillow: numbered set-of-marks boxes drawn on downscaled screenshots</td></tr>
 </table>
 <div class="spacer"></div>
-<div class="foot"><p>Takmeel Assist</p><p>08</p></div>
+<div class="foot"><p>Takmeel Assist</p><p>09</p></div>
 
 </section>
 <section id="scale" data-transition="fade">
@@ -398,7 +413,7 @@ body.present section.on { display: flex; }
 <p style="margin-top:24px">Autoscaled containers in a nearby region. Redis holds the 60-second confirm state. On-device models for common cases.</p>
 </div>
 </div>
-<div class="foot"><p>Takmeel Assist</p><p>09</p></div>
+<div class="foot"><p>Takmeel Assist</p><p>10</p></div>
 
 </section>
 <section id="future" class="alt" data-transition="fade">
@@ -428,7 +443,7 @@ body.present section.on { display: flex; }
 </div>
 </div>
 <div class="spacer"></div>
-<div class="foot"><p>Takmeel Assist</p><p>10</p></div>
+<div class="foot"><p>Takmeel Assist</p><p>11</p></div>
 
 </section>
 <section id="team" data-transition="fade">
@@ -452,7 +467,7 @@ body.present section.on { display: flex; }
 </div>
 </div>
 <div class="spacer"></div>
-<div class="foot"><p>Takmeel Assist</p><p>11</p></div>
+<div class="foot"><p>Takmeel Assist</p><p>12</p></div>
 
 </section>
 <section id="thanks" class="dark" style="justify-content:space-between">

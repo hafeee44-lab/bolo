@@ -16,10 +16,14 @@ fonts = "\n".join(
     f'<link rel="stylesheet" href="{f["href"]}">' for f in deck["faces"].values() if "href" in f
 )
 
+assets_file = PROJECT / "assets.json"  # uploaded asset id -> local image path
+assets = json.loads(assets_file.read_text(encoding="utf-8")) if assets_file.exists() else {}
+
 sections = []
 for sid in deck["order"]:
     html = (PROJECT / "slides" / f"{sid}.html").read_text(encoding="utf-8")
     html = re.sub(r"<aside>.*?</aside>", "", html, flags=re.S)  # speaker notes stay out of the page
+    html = re.sub(r"/_blob/([0-9a-f]{32})", lambda m: assets.get(m.group(1), m.group(0)), html)
     sections.append(html.strip())
 
 page = f"""<!DOCTYPE html>

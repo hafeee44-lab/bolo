@@ -151,3 +151,8 @@ table.rule tr:first-child td { border-top: 2px solid var(--ink); }
 .d3 { animation-delay: 340ms; }
 .d4 { animation-delay: 460ms; }
 .d5 { animation-delay: 580ms; }
+
+/* Screenshots */
+.phone { border: 10px solid #18181B; border-radius: 40px; object-fit: cover; object-position: top; background: #FFFFFF; }
+.shot { border: 1px solid var(--line); border-radius: 16px; object-fit: contain; background: #FFFFFF; }
+.caption { font-size: 24px; color: var(--muted); line-height: 1.4; }
