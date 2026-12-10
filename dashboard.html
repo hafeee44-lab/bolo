@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<title>Takmeel Assist — AI ki aankhein</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#18181B;--ink2:#3F3F46;--ink3:#71717A;--line:#E4E4E7;--surface:#FAFAFA;--mute:#F4F4F5;--red:#DC2626;--redsoft:#FEF2F2;--ok:#15803D;--oksoft:#F0FDF4;--warn:#B45309;--ease:cubic-bezier(.2,0,0,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Inter','Noto Nastaliq Urdu',sans-serif;font-size:22px;color:var(--ink);background:#FFFFFF;display:flex;flex-direction:column}
+/* top bar */
+#top{display:flex;align-items:center;gap:14px;padding:14px 32px;border-bottom:1px solid var(--line);flex:0 0 auto}
+#title{font-size:28px;font-weight:800;letter-spacing:-.02em;flex:1;white-space:nowrap;display:flex;align-items:center;gap:14px}
+#title svg{width:40px;height:40px}
+#title small{font-size:18px;font-weight:600;color:var(--ink3);letter-spacing:0}
+.pill{padding:6px 16px;border-radius:999px;background:var(--surface);font-weight:700;font-size:18px;white-space:nowrap;border:1px solid var(--line);color:var(--ink2)}
+#mode{background:var(--ink);color:#fff;border-color:var(--ink);letter-spacing:.06em;transition:all .3s var(--ease)}
+#mode.m-blocked,#mode.m-scam,#mode.m-read{background:var(--red);border-color:var(--red)}
+#timer{font-variant-numeric:tabular-nums;min-width:100px;text-align:center}
+#dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:0}
+#dot.on{background:var(--ok)}
+/* main */
+#main{flex:1 1 auto;display:flex;min-height:0;gap:32px;padding:24px 32px}
+#left{flex:0 0 38%;display:flex;flex-direction:column;align-items:center;min-height:0}
+#bezel{flex:1 1 auto;min-height:0;aspect-ratio:9/19;max-width:100%;background:var(--mute);border-radius:44px;border:10px solid var(--ink);
+  box-shadow:0 24px 60px -20px rgba(24,24,27,.45);position:relative;overflow:hidden;transition:box-shadow .3s var(--ease),border-color .3s}
+#bezel.scam{border-color:var(--red);box-shadow:0 0 0 6px rgba(220,38,38,.25),0 24px 60px -20px rgba(220,38,38,.6)}
+#bezel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s var(--ease)}
+#bezel img.show{opacity:1}
+#ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:var(--ink3);font-weight:600;text-align:center;padding:20px;transition:opacity .4s}
+#ph.hide{opacity:0;pointer-events:none}
+.orb{width:96px;height:96px;border-radius:50%;background:var(--ink);animation:pulse 2s var(--ease) infinite}
+@keyframes pulse{0%,100%{transform:scale(.92);box-shadow:0 0 0 0 rgba(24,24,27,.25)}50%{transform:scale(1);box-shadow:0 0 0 22px rgba(24,24,27,0)}}
+#cap{margin-top:14px;min-height:64px;max-width:100%;text-align:center;font-size:20px;font-weight:600;color:var(--ink2);flex:0 0 auto;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* right */
+#right{flex:1 1 62%;min-width:0;position:relative;display:flex;flex-direction:column;min-height:0}
+#chip{display:none;align-self:flex-start;margin-bottom:12px;padding:8px 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:18px;animation:pulse2 1.2s infinite}
+#chip.show{display:block}
+@keyframes pulse2{50%{box-shadow:0 0 0 8px rgba(24,24,27,.12)}}
+#tl{flex:1 1 auto;overflow-y:auto;padding-right:10px;scroll-behavior:smooth;display:flex;flex-direction:column;gap:10px}
+#tl::-webkit-scrollbar{width:6px}#tl::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.row{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:16px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--line);
+  animation:slide .4s var(--ease) both;flex:0 0 auto;color:var(--ink)}
+@keyframes slide{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.row .ic{flex:0 0 auto;width:42px;display:flex;justify-content:center;padding-top:2px;color:var(--ink2)}
+.row .tx{flex:1;min-width:0;word-break:break-word;line-height:1.35;font-weight:500}
+.row .tm{flex:0 0 auto;color:var(--ink3);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.row img{height:76px;width:auto;border-radius:10px;border:1px solid var(--line);flex:0 0 auto}
+.row.heard{background:var(--ink);color:#fff;border-color:var(--ink);padding:18px 22px}
+.row.heard .ic,.row.heard .tm{color:#fff}
+.row.heard .tx{font-size:30px;font-weight:700}
+.row.heard .tx:before{content:'\201C'}.row.heard .tx:after{content:'\201D'}
+.row.intent,.row.think{border-left-color:var(--ink3)}.row.action,.row.confirm{border-left-color:var(--ink)}
+.row.screen{border-left-color:var(--ink2)}
+.row.done{border-left-color:var(--ok);background:var(--oksoft)}
+.row.done .ic{color:var(--ok)}
+.row.error{border-left-color:var(--red);background:var(--redsoft)}
+.row.scam{border-left-color:var(--red);background:var(--redsoft)}
+.row.scam .ic,.row.error .ic{color:var(--red)}
+.divider{flex:0 0 auto;display:flex;align-items:center;gap:14px;color:var(--ink3);font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;animation:slide .4s both;margin:8px 0}
+.divider:before,.divider:after{content:'';flex:1;height:1px;background:var(--line)}
+/* scam banner */
+#scam{position:fixed;left:0;right:0;top:0;z-index:50;background:var(--red);color:#fff;text-align:center;padding:0 30px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  height:0;opacity:0;overflow:hidden;transition:height .5s var(--ease),opacity .4s}
+#scam.big{height:100vh;opacity:.98}
+#scam.small{height:72px;opacity:1}
+#scam .h{font-size:64px;font-weight:800;letter-spacing:-.02em}
+#scam .d{font-size:34px;margin-top:18px;max-width:90%;font-weight:500}
+#scam.small .h{font-size:26px}#scam.small .d{font-size:20px;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* pipeline */
+#pipe{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 32px;border-top:1px solid var(--line);background:var(--surface)}
+.st{padding:10px 22px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700;color:var(--ink3);transition:all .3s var(--ease)}
+.st.on{background:var(--ink);border-color:var(--ink);color:#fff;transform:scale(1.06)}
+.ar{color:var(--ink3);font-size:24px}
+</style>
+</head>
+<body>
+<div id="scam"><div class="h">DHOKA PAKRA GAYA — Scam detected</div><div class="d" id="scamd"></div></div>
+
+<div id="top">
+  <div id="title"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#18181B"/><path d="M18 22a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H31l-8 6v-6h0a5 5 0 0 1-5-5z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><path d="m25 29 4.5 4.5L39 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Takmeel Assist <small>AI ki aankhein</small></div>
+  <div class="pill" id="mode">Ready</div>
+  <div class="pill" id="step">Step 0</div>
+  <div class="pill" id="timer">0.0s</div>
+  <div class="pill"><span id="dot"></span><span id="conn">offline</span></div>
+</div>
+
+<div id="main">
+  <div id="left">
+    <div id="bezel">
+      <div id="ph"><div class="orb"></div><div>Phone ka intezar…</div></div>
+      <img id="imgA"><img id="imgB">
+    </div>
+    <div id="cap"></div>
+  </div>
+  <div id="right">
+    <div id="chip">User se pooch raha hai…</div>
+    <div id="tl"></div>
+  </div>
+</div>
+
+<div id="pipe">
+  <div class="st" data-s="voice">Awaaz</div><span class="ar">→</span>
+  <div class="st" data-s="gemini">Gemini</div><span class="ar">→</span>
+  <div class="st" data-s="py">Python</div><span class="ar">→</span>
+  <div class="st" data-s="adb">ADB</div><span class="ar">→</span>
+  <div class="st" data-s="phone">Phone</div>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const SV=p=>'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+const ICONS={
+  heard:SV('<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>'),
+  intent:SV('<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/>'),
+  think:SV('<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'),
+  action:SV('<path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>'),
+  screen:SV('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'),
+  confirm:SV('<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'),
+  done:SV('<path d="M20 6 9 17l-5-5"/>'),
+  error:SV('<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3ZM12 9v4M12 17h.01"/>'),
+  scam:SV('<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM12 8v4M12 16h.01"/>')
+};
+const MODES={fast:'FAST',agent:'AGENT',read:'SCAM SHIELD',scam:'SCAM SHIELD',blocked:'BLOCKED',chat:'CHAT'};
+const STAGES={heard:['voice'],intent:['gemini'],think:['gemini'],action:['py','adb'],screen:['phone'],confirm:['gemini'],done:['phone'],scam:['gemini'],error:['py']};
+const tl=$('tl');
+let runT0=null, running=false, timerH=null, started=false, lastImg='A', stepN=0, scamTO=null, hasRun=false;
+
+function setMode(m){
+  if(!m) return;
+  const k=String(m).toLowerCase();
+  let key=null;
+  for(const c of ['blocked','scam','read','agent','fast','chat']) if(k.includes(c)){key=c;break;}
+  if(!key) return;
+  const el=$('mode'); el.textContent=MODES[key]; el.className='pill m-'+key;
+}
+function fmt(ms){return (ms/1000).toFixed(1)+'s';}
+function tick(){ if(runT0) $('timer').textContent=fmt(Date.now()-runT0); }
+function startTimer(){ runT0=Date.now(); running=true; clearInterval(timerH); timerH=setInterval(tick,100); tick(); }
+function stopTimer(){ running=false; clearInterval(timerH); tick(); }
+function esc(s){return String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+function stage(type){
+  document.querySelectorAll('.st').forEach(e=>e.classList.remove('on'));
+  (STAGES[type]||[]).forEach(s=>{const e=document.querySelector('.st[data-s='+s+']'); if(e) e.classList.add('on');});
+}
+
+function showImage(src){
+  const a=$('imgA'), b=$('imgB');
+  const next = lastImg==='A'?b:a, prev = lastImg==='A'?a:b;
+  next.onload=()=>{ next.classList.add('show'); prev.classList.remove('show'); $('ph').classList.add('hide'); };
+  next.src=src; lastImg = lastImg==='A'?'B':'A';
+}
+
+function scamBanner(detail){
+  const s=$('scam'); $('scamd').textContent=detail||'';
+  $('bezel').classList.add('scam');
+  s.className='big';
+  clearTimeout(scamTO);
+  scamTO=setTimeout(()=>{ s.className='small'; },4000);
+}
+
+function addRow(ev){
+  const type=ev.type;
+  const off = runT0 ? '+'+fmt((ev.t||Date.now())-runT0) : '';
+  const r=document.createElement('div'); r.className='row '+type;
+  const thumb = (type==='screen'&&ev.image)?'<img src="data:image/jpeg;base64,'+ev.image+'">':'';
+  r.innerHTML='<div class="ic">'+(ICONS[type]||'•')+'</div><div class="tx">'+esc(ev.detail)+'</div>'+thumb+'<div class="tm">'+off+'</div>';
+  tl.appendChild(r);
+  prune(); tl.scrollTop=tl.scrollHeight;
+}
+function prune(){ while(tl.children.length>40) tl.removeChild(tl.firstChild); }
+
+function handle(ev){
+  if(!ev||!ev.type) return;
+  if(!ev.t) ev.t=Date.now();
+  const type=ev.type;
+  // chip clears on next event
+  if(type!=='confirm') $('chip').classList.remove('show');
+
+  if(type==='heard' && (!running)){
+    if(hasRun){ const d=document.createElement('div'); d.className='divider'; d.textContent='NAYA COMMAND'; tl.appendChild(d); }
+    hasRun=true; stepN=0; $('step').textContent='Step 0'; startTimer();
+    $('mode').textContent='…'; $('mode').className='pill'; $('bezel').classList.remove('scam');
+    if($('scam').className==='small') $('scam').className='';
+  } else if(!running && !runT0){ startTimer(); hasRun=true; }
+
+  if(ev.mode) setMode(ev.mode);
+  if(type==='intent') setMode(ev.mode||ev.detail);
+  if(type==='scam'){ setMode('scam'); scamBanner(ev.detail); }
+  if(ev.step!=null){ stepN=ev.step; $('step').textContent='Step '+stepN; }
+  else if(type==='action'){ stepN++; $('step').textContent='Step '+stepN; }
+
+  if(type==='screen' && ev.image){ showImage('data:image/jpeg;base64,'+ev.image); }
+  if(type==='screen'||type==='action'||type==='scam'||type==='done'||type==='error') $('cap').textContent=ev.detail||'';
+  if(type==='confirm') $('chip').classList.add('show');
+
+  stage(type);
+  addRow(ev);
+  if(type==='done'||type==='error') stopTimer();
+}
+
+/* WebSocket */
+let ws=null;
+function connect(){
+  const url=(location.protocol==='https:'?'wss':'ws')+'://'+(location.host||'localhost:8000')+'/events';
+  try{ ws=new WebSocket(url); }catch(e){ setTimeout(connect,2000); return; }
+  ws.onopen=()=>{ $('dot').classList.add('on'); $('conn').textContent='live'; };
+  ws.onmessage=m=>{ try{ handle(JSON.parse(m.data)); }catch(e){ console.error(e); } };
+  ws.onclose=()=>{ $('dot').classList.remove('on'); $('conn').textContent='offline'; setTimeout(connect,2000); };
+  ws.onerror=()=>{ try{ws.close();}catch(e){} };
+}
+
+/* DEMO */
+function mock(n){
+  const c=document.createElement('canvas'); c.width=270; c.height=570; const g=c.getContext('2d');
+  g.fillStyle='#e9edf0'; g.fillRect(0,0,270,570);
+  g.fillStyle='#37474f'; g.fillRect(0,0,270,46);
+  g.fillStyle='#fff'; g.font='bold 18px sans-serif'; g.fillText(['Settings','Display','Brightness'][n%3],16,30);
+  const boxes=[];
+  for(let i=0;i<6;i++){
+    const y=64+i*78; g.fillStyle='#fff'; g.fillRect(12,y,246,64);
+    g.fillStyle='#90a4ae'; g.beginPath(); g.arc(44,y+32,16,0,7); g.fill();
+    g.fillStyle='#455a64'; g.fillRect(74,y+20,120,10); g.fillStyle='#b0bec5'; g.fillRect(74,y+38,80,8);
+    boxes.push(y);
+  }
+  g.strokeStyle='#F4B942'; g.lineWidth=3; g.font='bold 16px sans-serif';
+  boxes.forEach((y,i)=>{ g.strokeRect(12,y,246,64); g.fillStyle='#F4B942'; g.fillRect(12,y,26,22); g.fillStyle='#000'; g.fillText(String(i+1),20,y+17); });
+  if(n===2){ g.fillStyle='#1E9E5A'; g.fillRect(80,300,150,10); g.fillStyle='#fff'; g.beginPath(); g.arc(120,305,12,0,7); g.fill(); }
+  const dx=[135,135,120][n%3], dy=[96+0,252,305][n%3];
+  g.fillStyle='#D93636'; g.beginPath(); g.arc(dx,dy,14,0,7); g.fill();
+  g.strokeStyle='#fff'; g.lineWidth=3; g.stroke();
+  return c.toDataURL('image/jpeg',0.8).split(',')[1];
+}
+let demoTimers=[];
+function demo(){
+  const imgs=[mock(0),mock(1),mock(2)];
+  const run=[
+    [0,{type:'heard',detail:'Settings mein brightness kam karo'}],
+    [900,{type:'intent',detail:'agent — goal: brightness kam karna',mode:'agent'}],
+    [2000,{type:'think',detail:'Pehle Settings kholni hai, phir Display dhoondhna hai',step:1}],
+    [3200,{type:'action',detail:'open_app(settings)',step:1}],
+    [4400,{type:'screen',detail:'Settings khul gayi — 6 items nazar aa rahe hain',image:imgs[0],step:1}],
+    [5800,{type:'action',detail:'tap [2] Display',step:2}],
+    [7000,{type:'screen',detail:'Display page — Brightness slider mila',image:imgs[1],step:2}],
+    [8400,{type:'action',detail:'swipe slider left (brightness 30%)',step:3}],
+    [9800,{type:'screen',detail:'Brightness kam ho gayi',image:imgs[2],step:3}],
+    [11000,{type:'done',detail:'Brightness kam kar di',step:3}],
+    [13500,{type:'heard',detail:'Ye message dekho, kya ye sahi hai?'}],
+    [14300,{type:'intent',detail:'read_screen — scam shield',mode:'read'}],
+    [15500,{type:'screen',detail:'Screen padh raha hoon',image:imgs[0]}],
+    [17000,{type:'think',detail:'"Aapka account band ho jayega, link click karein" — urgency + unknown link'}],
+    [18200,{type:'scam',detail:'Ye SMS fake hai: bank kabhi link bhej kar PIN nahi mangta'}],
+    [23000,{type:'done',detail:'Khabardar kar diya'}]
+  ];
+  function play(){
+    // reset state for loop
+    if(running) stopTimer();
+    run.forEach(([d,ev])=>{ demoTimers.push(setTimeout(()=>handle(Object.assign({},ev,{t:Date.now()})),d)); });
+    demoTimers.push(setTimeout(play,25000));
+  }
+  $('dot').classList.add('on'); $('conn').textContent='DEMO';
+  play();
+}
+
+demo();
+})();
+</script>
+</body>
+</html>
